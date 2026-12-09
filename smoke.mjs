@@ -243,6 +243,30 @@ try {
         await page.keyboard.press("Escape");
       }
     }
+    await page.locator(".card").first().click();
+    const next = page.locator(".pager button").last();
+    const previous = page.locator(".pager button").first();
+    const fixed = await Promise.all([
+      previous.boundingBox(),
+      next.boundingBox(),
+    ]);
+    const body = page.locator("dialog article");
+    for (let i = 0; i < 8; i++) {
+      await body.evaluate((el) => (el.scrollTop = el.scrollHeight));
+      const { x, y, width: w, height: h } = fixed[1];
+      await page.mouse.click(x + w / 2, y + h / 2);
+      await page.locator("dialog img").evaluate((img) => img.decode());
+      assert.equal(
+        await page.locator(".pager span").innerText(),
+        ((i + 1) % 8) + 1 + " / 8",
+      );
+      assert.deepEqual(
+        await Promise.all([previous.boundingBox(), next.boundingBox()]),
+        fixed,
+      );
+      assert.equal(await body.evaluate((el) => el.scrollTop), 0);
+    }
+    await page.keyboard.press("Escape");
     for (const card of await page.locator(".card").all()) {
       await card.click();
       await page.waitForSelector("dialog[open] h2");

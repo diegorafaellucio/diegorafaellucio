@@ -151,6 +151,7 @@ function Metrics({ t }) {
 function Work({ t }) {
   const [active, select] = useState(null);
   const dialog = useRef(null);
+  const projectBody = useRef(null);
   const [group, setGroup] = useState("all");
   const filters = [
     ["all", t("All", "Todos")],
@@ -165,7 +166,7 @@ function Work({ t }) {
   const item = list[active];
   function step(delta) {
     select((i) => (i + delta + list.length) % list.length);
-    dialog.current.scrollTop = 0;
+    projectBody.current.scrollTop = 0;
   }
   return (
     <section id="work">
@@ -246,7 +247,7 @@ function Work({ t }) {
         }}
       >
         {item && (
-          <article>
+          <>
             <button
               className="close round"
               aria-label={t("Close", "Fechar")}
@@ -254,46 +255,52 @@ function Work({ t }) {
             >
               <X />
             </button>
-            <img src={item.image} alt={item.title} />
-            <div>
-              <small>{item.org}</small>
-              <h2 aria-live="polite" id="project-title">
-                {item.title}
-              </h2>
-              <p>{item.body}</p>
-              {item.outcome && (
-                <p className="result">
-                  <strong>{t("Result", "Resultado")}</strong> {item.outcome}
-                </p>
-              )}
-              <div className="tags">
-                {item.tags.map((s) => (
-                  <span key={s}>{s}</span>
-                ))}
+            <article
+              ref={projectBody}
+              tabIndex={0}
+              aria-labelledby="project-title"
+            >
+              <img src={item.image} alt="" />
+              <div>
+                <small>{item.org}</small>
+                <h2 aria-live="polite" id="project-title">
+                  {item.title}
+                </h2>
+                <p>{item.body}</p>
+                {item.outcome && (
+                  <p className="result">
+                    <strong>{t("Result", "Resultado")}</strong> {item.outcome}
+                  </p>
+                )}
+                <div className="tags">
+                  {item.tags.map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+                </div>
+                <a
+                  className="more"
+                  href={item.link}
+                  onClick={() => dialog.current.close()}
+                >
+                  {item.label}
+                  <ArrowUpRight size={17} />
+                </a>
               </div>
-              <a
-                className="more"
-                href={item.link}
-                onClick={() => dialog.current.close()}
-              >
-                {item.label}
-                <ArrowUpRight size={17} />
-              </a>
-              <div className="pager">
-                <button onClick={() => step(-1)}>
-                  <ArrowLeft size={17} />
-                  {t("Previous", "Anterior")}
-                </button>
-                <span>
-                  {active + 1} / {list.length}
-                </span>
-                <button onClick={() => step(1)}>
-                  {t("Next", "Próximo")}
-                  <ArrowRight size={17} />
-                </button>
-              </div>
+            </article>
+            <div className="pager">
+              <button onClick={() => step(-1)}>
+                <ArrowLeft size={17} />
+                {t("Previous", "Anterior")}
+              </button>
+              <span>
+                {active + 1} / {list.length}
+              </span>
+              <button onClick={() => step(1)}>
+                {t("Next", "Próximo")}
+                <ArrowRight size={17} />
+              </button>
             </div>
-          </article>
+          </>
         )}
       </dialog>
     </section>

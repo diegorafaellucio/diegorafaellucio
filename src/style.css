@@ -337,10 +337,26 @@ dialog {
   background: var(--surface);
   border: none;
   border-radius: 22px;
-  max-width: min(92%, 590px);
-  max-height: 90dvh;
+  width: min(92%, 590px);
+  height: min(90dvh, 790px);
+  overflow: hidden;
   padding: 0;
   color: inherit;
+}
+dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+dialog article {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog article:focus-visible {
+  outline-offset: -3px;
+}
+dialog .close {
+  z-index: 1;
+  right: 22px;
 }
 dialog::backdrop {
   background: #0a163288;
@@ -880,12 +896,12 @@ h1 span {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 24px;
-  padding-top: 16px;
+  padding: 10px clamp(16px, 4vw, 24px);
   border-top: 1px solid var(--line);
   font-size: 14px;
 }
 .pager button {
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 7px;
