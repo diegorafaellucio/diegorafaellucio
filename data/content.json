@@ -107,6 +107,21 @@
         "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, Docker, AWS, Redis, Neo4j"
       },
       {
+        "period": "Oct 2018 – May 2021",
+        "role": "Sr Data Scientist",
+        "title": "Wasys (Curitiba, Brazil)",
+        "bullets": [
+          "Developed ERP modules using Java (JSF, Spring Boot) for finance and inventory control.",
+          "Implemented microservices architecture with Spring Boot.",
+          "Built OCR pipeline using TensorFlow and OpenCV, improving accuracy by 18%.",
+          "Created web interfaces using JSF, PrimeFaces and Bootstrap.",
+          "Integrated systems with REST APIs and Apache Kafka messaging.",
+          "Modeled business relationships in Neo4j for analytics (+30% decision-making improvement).",
+          "Deployed caching/session management, improving responsiveness for concurrent users by 55%."
+        ],
+        "tech": "Java (Spring Boot, JSF, Hibernate), Python (TensorFlow, OpenCV), Docker, Kubernetes, Apache Kafka, Neo4j, Redis"
+      },
+      {
         "period": "Oct 2016 – May 2022",
         "role": "PhD Researcher",
         "title": "Federal University of Paraná (VRI) (Curitiba, Brazil)",
@@ -131,21 +146,6 @@
           "Deployed caching for student session data to reduce DB load and improve responsiveness."
         ],
         "tech": "Python (PyTorch, scikit-learn, Django, OpenCV, Pandas, Plotly, Streamlit), Docker, AWS, Redis, Neo4j"
-      },
-      {
-        "period": "Oct 2018 – May 2021",
-        "role": "Sr Data Scientist",
-        "title": "Wasys (Curitiba, Brazil)",
-        "bullets": [
-          "Developed ERP modules using Java (JSF, Spring Boot) for finance and inventory control.",
-          "Implemented microservices architecture with Spring Boot.",
-          "Built OCR pipeline using TensorFlow and OpenCV, improving accuracy by 18%.",
-          "Created web interfaces using JSF, PrimeFaces and Bootstrap.",
-          "Integrated systems with REST APIs and Apache Kafka messaging.",
-          "Modeled business relationships in Neo4j for analytics (+30% decision-making improvement).",
-          "Deployed caching/session management, improving responsiveness for concurrent users by 55%."
-        ],
-        "tech": "Java (Spring Boot, JSF, Hibernate), Python (TensorFlow, OpenCV), Docker, Kubernetes, Apache Kafka, Neo4j, Redis"
       },
       {
         "period": "Feb 2014 – Aug 2016",

@@ -1,0 +1,247 @@
+.career-timeline {
+  --rail: clamp(175px, 19%, 226px);
+  --gutter: clamp(24px, 3vw, 38px);
+  --node-y: 30px;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.career-timeline::before {
+  content: "";
+  position: absolute;
+  top: var(--node-y);
+  bottom: 0;
+  left: calc(var(--rail) - 1px);
+  width: 2px;
+  background: linear-gradient(var(--blue), var(--violet));
+  opacity: 0.55;
+}
+
+.career-timeline > li {
+  position: relative;
+  color: var(--ink);
+}
+
+/* Stop the rail at the final node, even when its disclosure is open. */
+.career-timeline > li:last-child::before {
+  content: "";
+  position: absolute;
+  inset: var(--node-y) auto 0 calc(var(--rail) - 2px);
+  width: 4px;
+  background: var(--page);
+  pointer-events: none;
+}
+
+.career-timeline details {
+  border: 0;
+}
+
+.career-timeline summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) var(--gutter) minmax(0, 1fr) 40px;
+  align-items: start;
+  gap: 0;
+  padding: 17px 0;
+  border-radius: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.career-timeline summary::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(var(--rail) + var(--gutter));
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.career-timeline > li:first-child summary::before,
+.career-timeline .is-current + li summary::before {
+  border: 0;
+}
+
+.career-timeline .period {
+  grid-column: 1;
+  padding-right: var(--gutter);
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-timeline .career-node {
+  position: absolute;
+  top: var(--node-y);
+  left: var(--rail);
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--page);
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--page);
+}
+
+.career-timeline > li:nth-last-child(-n + 7) .career-node {
+  border-color: var(--violet);
+}
+
+.career-timeline .career-title {
+  grid-column: 3;
+  display: grid;
+  gap: 3px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.career-timeline .career-title strong {
+  color: var(--ink);
+  font: 750 18px/26px var(--display);
+  letter-spacing: -0.025em;
+}
+
+.career-timeline summary svg {
+  grid-column: 4;
+  grid-row: 1;
+  justify-self: center;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.career-timeline details[open] summary svg {
+  transform: rotate(180deg);
+  color: var(--blue);
+}
+
+.career-timeline .is-current summary {
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--blue) 8%, transparent),
+    color-mix(in srgb, var(--violet) 5%, transparent)
+  );
+}
+
+.career-timeline .is-current .period,
+.career-timeline .is-current strong,
+.career-timeline summary:is(:hover, :focus-visible) strong,
+.career-timeline details[open] .career-title strong {
+  color: var(--blue);
+}
+
+.career-timeline .is-current .period {
+  font-weight: 700;
+}
+
+.career-timeline :is(.is-current, details[open]) .career-node,
+.career-timeline summary:hover .career-node {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 16%, var(--page));
+}
+
+.career-timeline .career-body {
+  padding: 0 36px 24px calc(var(--rail) + var(--gutter));
+  font-size: 15px;
+  max-width: 1080px;
+}
+
+.career-timeline .is-current .career-body {
+  padding-top: 14px;
+}
+
+.career-timeline .career-body ul {
+  margin: 10px 0 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.career-timeline .career-body li + li {
+  margin-top: 5px;
+}
+
+.career-timeline .career-body li::marker {
+  color: var(--blue);
+}
+
+.career-timeline .career-location,
+.career-timeline .career-stack {
+  font-size: 14px;
+}
+
+.career-timeline .career-stack {
+  margin-top: 14px;
+}
+
+.career-timeline .career-stack strong {
+  color: var(--ink);
+  margin-right: 8px;
+}
+
+@media (max-width: 800px) {
+  .career-timeline {
+    --rail: 12px;
+    --gutter: 21px;
+    --node-y: 25px;
+  }
+  .career-timeline summary {
+    padding: 14px 0;
+    grid-template-columns: var(--rail) var(--gutter) minmax(0, 1fr) 30px;
+    row-gap: 3px;
+  }
+  .career-timeline .period {
+    grid-column: 3;
+    padding: 0;
+    text-align: left;
+    font-size: 13px;
+    line-height: 22px;
+  }
+  .career-timeline .career-title {
+    grid-row: 2;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .career-timeline .career-title strong {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .career-timeline .career-body {
+    padding-right: 6px;
+    font-size: 14px;
+  }
+}
+
+.career-skills {
+  display: none;
+}
+@media (min-width: 1050px) {
+  .career-timeline summary {
+    grid-template-columns: var(--rail) var(--gutter) minmax(0, 1fr) auto 44px;
+  }
+  .career-timeline summary svg {
+    grid-column: 5;
+  }
+  .career-skills {
+    display: flex;
+    gap: 6px;
+    align-self: center;
+    padding: 0 12px;
+  }
+  .career-skills span {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--muted);
+    background: color-mix(in srgb, var(--blue) 6%, var(--page));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .is-current .career-skills span {
+    background: var(--surface);
+    color: var(--blue);
+  }
+}

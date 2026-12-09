@@ -56,6 +56,21 @@
       "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, Docker, AWS, Redis, Neo4j"
     },
     {
+      "period": "out 2018 – mai 2021",
+      "role": "Cientista de dados sênior",
+      "title": "Wasys (Curitiba, Brasil)",
+      "bullets": [
+        "Desenvolvi módulos financeiros e de controle de estoque para um ERP em Java com JSF e Spring Boot.",
+        "Implementei uma arquitetura de microsserviços com Spring Boot.",
+        "Criei um fluxo de reconhecimento óptico de caracteres (OCR) com TensorFlow e OpenCV que aumentou a precisão em 18%.",
+        "Desenvolvi interfaces web com JSF, PrimeFaces e Bootstrap.",
+        "Integrei sistemas com APIs REST e serviços de mensageria do Apache Kafka.",
+        "Modelei relações de negócio no Neo4j para análise de dados, com melhoria de 30% na tomada de decisões.",
+        "Implantei cache e gerenciamento de sessões, melhorando em 55% a capacidade de resposta do sistema durante acessos simultâneos."
+      ],
+      "tech": "Java (Spring Boot, JSF, Hibernate), Python (TensorFlow, OpenCV), Docker, Kubernetes, Apache Kafka, Neo4j, Redis"
+    },
+    {
       "period": "out 2016 – mai 2022",
       "role": "Pesquisador de doutorado",
       "title": "Universidade Federal do Paraná (VRI) (Curitiba, Brasil)",
@@ -80,21 +95,6 @@
         "Implantei um cache de dados de sessão dos alunos para reduzir a carga no banco de dados e acelerar as respostas do sistema."
       ],
       "tech": "Python (PyTorch, scikit-learn, Django, OpenCV, Pandas, Plotly, Streamlit), Docker, AWS, Redis, Neo4j"
-    },
-    {
-      "period": "out 2018 – mai 2021",
-      "role": "Cientista de dados sênior",
-      "title": "Wasys (Curitiba, Brasil)",
-      "bullets": [
-        "Desenvolvi módulos financeiros e de controle de estoque para um ERP em Java com JSF e Spring Boot.",
-        "Implementei uma arquitetura de microsserviços com Spring Boot.",
-        "Criei um fluxo de reconhecimento óptico de caracteres (OCR) com TensorFlow e OpenCV que aumentou a precisão em 18%.",
-        "Desenvolvi interfaces web com JSF, PrimeFaces e Bootstrap.",
-        "Integrei sistemas com APIs REST e serviços de mensageria do Apache Kafka.",
-        "Modelei relações de negócio no Neo4j para análise de dados, com melhoria de 30% na tomada de decisões.",
-        "Implantei cache e gerenciamento de sessões, melhorando em 55% a capacidade de resposta do sistema durante acessos simultâneos."
-      ],
-      "tech": "Java (Spring Boot, JSF, Hibernate), Python (TensorFlow, OpenCV), Docker, Kubernetes, Apache Kafka, Neo4j, Redis"
     },
     {
       "period": "fev 2014 – ago 2016",

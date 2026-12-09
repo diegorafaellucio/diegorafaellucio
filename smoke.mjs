@@ -11,6 +11,44 @@ const browser = await chromium.launch({
   channel: process.env.BROWSER || "chrome",
 });
 try {
+  for (const [path, language] of [
+    ["/", "en"],
+    ["/pt-br/", "pt-BR"],
+  ]) {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    const response = await page.goto(new URL(path, url).href);
+    assert.equal(response.status(), 200);
+    const canonical = "https://diegorafaellucio.com" + path;
+    assert.equal(
+      await page.locator("link[rel=canonical]").getAttribute("href"),
+      canonical,
+    );
+    assert.equal(await page.locator("html").getAttribute("lang"), language);
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.match(await page.locator("h1").textContent(), /Diego Rafael Lucio/);
+    assert.equal(await page.locator("link[hreflang]").count(), 3);
+    assert.equal(await page.locator(".career-timeline details").count(), 14);
+    assert.ok((await page.locator(".paper").count()) >= 20);
+    const schema = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent(),
+    );
+    assert.equal(
+      schema["@graph"].find((x) => x["@type"] === "ProfilePage").url,
+      canonical,
+    );
+    assert.equal(
+      await page.locator('meta[property="og:url"]').getAttribute("content"),
+      canonical,
+    );
+    await page.locator(".career-timeline summary").first().click();
+    assert.ok(
+      await page
+        .locator(".career-timeline details[open] .career-body")
+        .isVisible(),
+    );
+    await page.close();
+    console.log(path, "SEO without JS OK");
+  }
   for (const [width, locale] of [
     [1440, "en-US"],
     [390, "pt-BR"],
@@ -25,13 +63,16 @@ try {
       reducedMotion: "reduce",
       colorScheme: "light",
     });
-    page.setDefaultTimeout(3500);
+    page.setDefaultTimeout(6500);
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     page.on("response", (r) => {
       if (r.status() >= 400) errors.push(r.url());
     });
-    await page.goto(url);
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    await page.goto(new URL(locale === "pt-BR" ? "/pt-br/" : "/", url).href);
     await page.waitForSelector("h1");
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: ".test-" + width + ".png" });
@@ -75,7 +116,12 @@ try {
       await button.click();
       assert.ok(await page.locator("#highlight-info").isHidden());
     }
-    await page.locator(".lang").click();
+    await Promise.all([
+      page.waitForURL(
+        (u) => u.pathname === (locale === "pt-BR" ? "/" : "/pt-br/"),
+      ),
+      page.locator(".lang").click(),
+    ]);
     await page.reload();
     assert.equal(
       await page.locator("html").getAttribute("lang"),
@@ -103,7 +149,12 @@ try {
       assert.equal(await page.locator("#project-title").innerText(), initial);
       await page.keyboard.press("Escape");
     }
-    await page.locator("#experience > button").click();
+    await page.locator("#experience").scrollIntoViewIfNeeded();
+    await page.evaluate(() =>
+      document.getElementById("experience").scrollIntoView(),
+    );
+    await page.screenshot({ path: ".test-timeline-" + width + ".png" });
+    assert.equal(await page.locator(".career-timeline details").count(), 14);
     const expected = locale === "pt-BR" ? data.sections : pt;
     assert.equal(expected.experience.length, 14);
     assert.deepEqual(
@@ -116,7 +167,7 @@ try {
       await page.locator(".location img").evaluate((img) => img.naturalWidth),
       400,
     );
-    await page.locator("summary").first().click();
+    await page.locator(".career-timeline summary").first().click();
     await page.waitForSelector("details[open] li");
     await page.locator("input").fill("iris");
     assert.ok((await page.locator(".paper").count()) > 0);

@@ -179,7 +179,7 @@ h1 {
   margin: 20px 0 20px -0.055em;
 }
 h1 span,
-.hero h3,
+.hero .role,
 small,
 .more {
   color: var(--blue);
@@ -190,10 +190,11 @@ h3 {
   font-weight: 750;
   margin: 52px 0 22px;
 }
-.hero h3 {
+.hero .role {
+  font: 750 clamp(22px, 2vw, 30px)/1.35 var(--display);
   margin: 0 0 15px;
 }
-html[lang="pt-BR"] .hero h3 {
+html[lang="pt-BR"] .hero .role {
   font-size: clamp(18px, 1.9vw, 27px);
   text-wrap: balance;
 }
@@ -202,7 +203,7 @@ li {
   color: var(--muted);
   line-height: 1.65;
 }
-.intro > p {
+.intro > p:not(.role) {
   font-size: clamp(16px, 1.26vw, 18px);
   max-width: 485px;
   letter-spacing: -0.015em;
@@ -517,7 +518,7 @@ footer a:hover {
   .cards {
     gap: 16px;
   }
-  .intro > p {
+  .intro > p:not(.role) {
     max-width: 95%;
   }
   .hero h1 {
@@ -565,7 +566,7 @@ footer a:hover {
     grid-template-columns: 1fr;
     padding: 30px 0 34px;
   }
-  .intro > p {
+  .intro > p:not(.role) {
     max-width: 520px;
   }
   .hero h1 {
@@ -662,7 +663,7 @@ footer a:hover {
   .lang {
     gap: 4px;
   }
-  .intro h3 {
+  .intro .role {
     font-size: clamp(19px, 5.4vw, 26px);
   }
   .hero h1 {
@@ -694,7 +695,7 @@ footer a:hover {
   .hero h1 {
     font-size: 13.9vw;
   }
-  .intro > p {
+  .intro > p:not(.role) {
     font-size: 15px;
   }
   .email {
@@ -795,10 +796,10 @@ html[data-theme="dark"] {
   margin-left: 4px;
   margin-right: 14px;
 }
-.hero h3 {
+.hero .role {
   letter-spacing: -0.043em;
 }
-.hero h3,
+.hero .role,
 h1 span {
   background: linear-gradient(105deg, var(--blue) 20%, var(--violet));
   background-clip: text;
@@ -1022,8 +1023,21 @@ h1 span {
   }
 }
 @media (forced-colors: active) {
-  .hero h3,
+  .hero .role,
   h1 span {
     color: CanvasText;
   }
+}
+
+.more-papers {
+  border: 0;
+}
+.more-papers summary {
+  padding: 4px 0 14px;
+}
+.more-papers[open] .paper svg {
+  transform: none;
+}
+.more-papers[open] summary svg {
+  transform: rotate(45deg);
 }

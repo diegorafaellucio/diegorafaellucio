@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/App.jsx --outDir .ssr && node prerender.mjs",
     "preview": "vite preview",
     "test": "node smoke.mjs"
   },
@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
+    "lighthouse": "^13.7.0",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "vite": "^8.4.2"
