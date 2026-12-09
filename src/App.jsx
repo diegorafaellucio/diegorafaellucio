@@ -430,7 +430,7 @@ function Contact({ t }) {
     </footer>
   );
 }
-export default function App({ br }) {
+export default function App({ br, onLanguageChange }) {
   const [dark, setDark] = useState(false);
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === "dark");
@@ -483,9 +483,7 @@ export default function App({ br }) {
               hrefLang={br ? "en" : "pt-BR"}
               lang={br ? "en" : "pt-BR"}
               aria-label={t("Mudar para português", "Switch to English")}
-              onClick={(e) => {
-                e.currentTarget.hash = location.hash;
-              }}
+              onClick={onLanguageChange}
             >
               <Globe2 size={16} />
               {br ? "EN" : "PT"}

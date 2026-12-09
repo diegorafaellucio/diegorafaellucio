@@ -7,7 +7,7 @@ export default function Timeline({ experience, t }) {
       className="career-timeline"
       aria-label={t("Work history", "Histórico profissional")}
     >
-      {experience.map(({ title, period, role, bullets, tech }) => {
+      {experience.map(({ title, period, role, bullets, tech }, index) => {
         // Only the final parenthesis is a location. Some employers include an acronym.
         const [, employer, location] = title.match(/^(.*) \(([^()]+)\)$/) ?? [
           title,
@@ -20,10 +20,7 @@ export default function Timeline({ experience, t }) {
           .slice(0, 2);
         const current = /(?:present|atual)$/i.test(period);
         return (
-          <li
-            key={title + period}
-            className={current ? "is-current" : undefined}
-          >
+          <li key={index} className={current ? "is-current" : undefined}>
             <details>
               <summary>
                 <span className="period">{period}</span>

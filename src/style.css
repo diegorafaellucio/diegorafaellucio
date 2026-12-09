@@ -3,7 +3,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+
   --page: #fafbfd;
   --surface: white;
   --brand: #204df6;
@@ -1253,4 +1253,9 @@ html[lang="pt-BR"] .hero .intro .role {
   .metrics dt {
     font-size: 12px;
   }
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 90px;
 }

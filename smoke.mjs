@@ -69,6 +69,61 @@ try {
     await page.close();
     console.log(path, "SEO without JS OK");
   }
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 800 },
+      reducedMotion: "no-preference",
+    });
+    await page.goto(new URL("/?test=lang", url).href);
+    await page.evaluate(() => document.fonts.ready);
+    const item = page.locator(".career-timeline > li").nth(6);
+    await page.evaluate(() => history.replaceState(null, "", "#contact"));
+    await item.evaluate((el) =>
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + scrollY - 90,
+        behavior: "instant",
+      }),
+    );
+    await item.locator("summary").click();
+    const position = () =>
+      item.evaluate((el) => el.getBoundingClientRect().top);
+    const top = await position();
+    const token = await page.evaluate(() => performance.timeOrigin);
+    await page.locator(".lang").click();
+    assert.equal(await page.evaluate(() => performance.timeOrigin), token);
+    assert.equal(await page.locator("html").getAttribute("lang"), "pt-BR");
+    assert.equal(
+      await page.locator("link[rel=canonical]").getAttribute("href"),
+      "https://diegorafaellucio.com/pt-br/",
+    );
+    assert.equal(new URL(page.url()).search, "?test=lang");
+    assert.ok(await item.locator("details").evaluate((el) => el.open));
+    assert.ok(
+      Math.abs((await position()) - top) < 2,
+      "timeline moved during translation",
+    );
+    await page.waitForTimeout(700);
+    assert.ok(
+      Math.abs((await position()) - top) < 2,
+      "timeline kept scrolling",
+    );
+    await page.locator("input").fill("iris");
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+    );
+    await page.locator(".lang").click();
+    assert.equal(await page.locator("input").inputValue(), "iris");
+    assert.ok(
+      await page.evaluate(
+        () =>
+          Math.abs(
+            document.documentElement.scrollHeight - innerHeight - scrollY,
+          ) < 2,
+      ),
+    );
+    await page.close();
+    console.log(width, "language switch without navigation OK");
+  }
   for (const [width, locale] of [
     [1440, "en-US"],
     [390, "pt-BR"],
