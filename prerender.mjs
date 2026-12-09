@@ -4,25 +4,26 @@ import { renderToString } from "react-dom/server";
 import App from "./.ssr/App.js";
 import data from "./data/content.json" with { type: "json" };
 
+await access("dist/Diego-Rafael-Lucio-CV.pdf");
 const base = "https://diegorafaellucio.com/";
 const pages = [
   {
     lang: "en",
     locale: "en_US",
     path: "",
-    title: "Diego Rafael Lucio, PhD | Senior Machine Learning Engineer",
+    title: "Diego Rafael Lucio, PhD | Senior AI Engineer",
     description:
       "Explore Diego Rafael Lucio’s work in AI agents, computer vision and biometrics, from production ML systems to research published in Nature Communications.",
-    job: "Senior Machine Learning Engineer",
+    job: "Senior AI Engineer",
   },
   {
     lang: "pt-BR",
     locale: "pt_BR",
     path: "pt-br/",
-    title: "Diego Rafael Lucio, PhD | Engenheiro de Machine Learning",
+    title: "Diego Rafael Lucio, PhD | Engenheiro sênior de IA",
     description:
       "Conheça os projetos de Diego Rafael Lucio em agentes de IA, visão computacional e biometria, sua experiência profissional e artigos na Nature Communications.",
-    job: "Engenheiro sênior de machine learning",
+    job: "Engenheiro sênior de IA",
   },
 ];
 const template = await readFile("dist/index.html", "utf8");

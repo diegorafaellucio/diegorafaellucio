@@ -15,6 +15,7 @@ import {
   Play,
   Move,
   MapPin,
+  Download,
   Globe2,
   Sun,
   Moon,
@@ -116,6 +117,36 @@ function Artwork({ t, dark }) {
     </div>
   );
 }
+function Metrics({ t }) {
+  const metrics = [
+    [
+      "10+",
+      t("Years in software engineering", "Anos em engenharia de software"),
+    ],
+    [
+      t("5M+", "5 mi+"),
+      t("Biometric requests per month", "Requisições de biometria por mês"),
+    ],
+    [
+      t("99.9%", "99,9%"),
+      t("Biometric platform uptime", "Disponibilidade da plataforma"),
+    ],
+    ["73%", t("Lower API latency", "Redução da latência da API")],
+  ];
+  return (
+    <dl
+      className="metrics"
+      aria-label={t("Career in numbers", "Carreira em números")}
+    >
+      {metrics.map(([n, label]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{n}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 function Work({ t }) {
   const [active, select] = useState(null);
   const dialog = useRef(null);
@@ -153,6 +184,7 @@ function Work({ t }) {
             </span>
             <small>{p.category}</small>
             <strong>{p.title}</strong>
+            {p.summary && <span className="project-summary">{p.summary}</span>}
           </button>
         ))}
       </div>
@@ -488,8 +520,19 @@ export default function App({ br }) {
                 height="400"
                 fetchPriority="high"
               />
-              <MapPin size={15} />
-              Maringá, {t("Brazil", "Brasil")}
+              <div className="location-copy">
+                <span>
+                  <MapPin size={15} />
+                  Maringá, {t("Brazil", "Brasil")} · UTC−3
+                </span>
+                <span>
+                  <Globe2 size={15} />
+                  {t(
+                    "Remote work with international teams",
+                    "Trabalho remoto com equipes internacionais",
+                  )}
+                </span>
+              </div>
             </div>
             <h1>
               Diego Rafael <br />
@@ -497,27 +540,40 @@ export default function App({ br }) {
             </h1>
             <p className="role">
               {t(
-                "Senior Machine Learning Engineer",
-                "Engenheiro sênior de machine learning",
+                "Senior AI Engineer · PhD in Computer Science",
+                "Engenheiro sênior de IA · Doutor em Computação",
               )}
             </p>
             <p>
               {t(
-                "I have a PhD in Computer Science and over 10 years in software engineering. I build AI agents with LLMs, automate document processing with RAG, and deploy computer vision systems at scale.",
-                "Sou doutor em Ciência da Computação e trabalho há mais de 10 anos com engenharia de software. Crio agentes de IA com LLMs, automatizo a análise de documentos com RAG e levo sistemas de visão computacional à produção.",
+                "I turn AI research into production systems that handle millions of requests. I build LLM agents, document search tools with RAG, and computer vision systems for biometrics and industry.",
+                "Levo a pesquisa em IA para sistemas que processam milhões de requisições. Desenvolvo agentes com LLMs, ferramentas de busca com RAG e soluções de visão computacional para biometria e indústria.",
               )}
             </p>
             <div className="cta">
               <a className="button" href="#work">
                 {t("Explore work", "Ver projetos")} <ArrowDown size={18} />
               </a>
+              <a
+                className="button cv"
+                href="/Diego-Rafael-Lucio-CV.pdf"
+                download="Diego-Rafael-Lucio-CV.pdf"
+                type="application/pdf"
+                hrefLang="en"
+                title={t("English résumé · PDF", "Currículo em inglês · PDF")}
+              >
+                <Download size={17} />
+                {t("Download CV", "Baixar CV")}
+                <span>{t("PDF", "EN")}</span>
+              </a>
               <Socials />
             </div>
           </div>
           <Artwork t={t} dark={dark} />
         </div>
-        <Highlights t={t} />
+        <Metrics t={t} />
         <Work t={t} />
+        <Highlights t={t} />
         <History t={t} br={br} />
         <Research t={t} />
       </main>

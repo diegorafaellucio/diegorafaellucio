@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import data from "./data/content.json" with { type: "json" };
 import pt from "./data/pt.json" with { type: "json" };
@@ -25,6 +26,25 @@ try {
     );
     assert.equal(await page.locator("html").getAttribute("lang"), language);
     assert.equal(await page.locator("h1").count(), 1);
+    assert.equal(await page.locator(".card").count(), 5);
+    assert.deepEqual(
+      await page.locator(".metrics dd").allTextContents(),
+      language === "en"
+        ? ["10+", "5M+", "99.9%", "73%"]
+        : ["10+", "5 mi+", "99,9%", "73%"],
+    );
+    const cv = page.locator("a.cv");
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      cv.click(),
+    ]);
+    assert.equal(download.suggestedFilename(), "Diego-Rafael-Lucio-CV.pdf");
+    const received = await readFile(await download.path());
+    assert.equal(received.subarray(0, 5).toString(), "%PDF-");
+    assert.ok(
+      received.equals(await readFile("public/Diego-Rafael-Lucio-CV.pdf")),
+    );
+    await download.delete();
     assert.match(await page.locator("h1").textContent(), /Diego Rafael Lucio/);
     assert.equal(await page.locator("link[hreflang]").count(), 3);
     assert.equal(await page.locator(".career-timeline details").count(), 14);
@@ -136,6 +156,11 @@ try {
       await page.locator(".menu").click();
       await page.locator('nav a[href="#work"]').click();
     }
+    await page.locator("#work").evaluate((el) => el.scrollIntoView());
+    await page
+      .locator(".card img")
+      .evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
+    await page.screenshot({ path: ".test-projects-" + width + ".png" });
     for (const card of await page.locator(".card").all()) {
       await card.click();
       await page.waitForSelector("dialog[open] h2");

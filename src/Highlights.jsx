@@ -12,10 +12,10 @@ export default function Highlights({ t }) {
   const items = [
     {
       icon: Activity,
-      title: t("5M+ requests a month", "5 milhões de requisições/mês"),
+      title: t("Biometric verification", "Verificação biométrica"),
       subtitle: t(
-        "Biometrics · 99.9% uptime",
-        "Biometria · 99,9% de disponibilidade",
+        "API latency · 450 ms to 120 ms",
+        "Latência da API · de 450 ms para 120 ms",
       ),
       description: t(
         "I built biometric verification services that handle more than five million requests a month. With model quantization, ONNX Runtime and GPU acceleration, I cut API latency by 73%, from 450 ms to 120 ms. I also built document automation systems for six financial institutions.",

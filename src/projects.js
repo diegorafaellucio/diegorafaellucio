@@ -1,9 +1,58 @@
+import rag from "../img/rag.svg";
+import agents from "../img/agents.svg";
 import iris from "../img/iris.webp";
 import vision from "../img/vision.webp";
 import brain from "../img/brain.webp";
 
 export function projects(t) {
   return [
+    {
+      image: rag,
+      category: t(
+        "Generative AI · Personal project",
+        "IA generativa · Projeto pessoal",
+      ),
+      title: t("Document Q&A with RAG", "Perguntas e respostas com RAG"),
+      summary: t(
+        "Ask a question across multiple PDFs and retrieve relevant passages by meaning.",
+        "Uma pergunta, vários PDFs. A busca semântica encontra os trechos relevantes.",
+      ),
+      org: t("Personal project · 2024", "Projeto pessoal · 2024"),
+      tags: [
+        "Python",
+        "LangChain",
+        "GPT-4",
+        "Pinecone",
+        "FastAPI",
+        "Streamlit",
+      ],
+      body: t(
+        "I built a tool for answering technical questions across a collection of PDFs. It splits documents into passages, indexes their embeddings in Pinecone, then retrieves the passages closest to each question. LangChain supplies that context to GPT-4 to generate an answer.",
+        "Criei uma ferramenta para responder a perguntas técnicas sobre vários PDFs. Ela divide os documentos em trechos, armazena suas representações vetoriais no Pinecone e recupera os trechos mais próximos da pergunta. O LangChain envia esse contexto ao GPT-4 para gerar a resposta.",
+      ),
+      link: "#contact",
+      label: t("Discuss this project", "Conversar sobre o projeto"),
+    },
+    {
+      image: agents,
+      category: t(
+        "AI agents · Personal project",
+        "Agentes de IA · Projeto pessoal",
+      ),
+      title: t("Multi-agent writing workflow", "Escrita com múltiplos agentes"),
+      summary: t(
+        "Three AI agents divide the work of researching, drafting and reviewing a text.",
+        "Três agentes de IA dividem as tarefas de pesquisa, redação e revisão.",
+      ),
+      org: t("Personal project · 2024", "Projeto pessoal · 2024"),
+      tags: ["Python", "LangGraph", "GPT-4", "Claude", "Redis"],
+      body: t(
+        "I used LangGraph to coordinate three agents. A researcher gathers material, a writer prepares a draft, and a critic reviews it. I used Redis to keep track of the workflow and implemented error handling so each step can pass its work to the next.",
+        "Usei o LangGraph para coordenar três agentes. Um pesquisador reúne o material, um redator prepara o texto e um revisor avalia o resultado. Usei o Redis para acompanhar o estado do fluxo e implementei o tratamento de erros na passagem de uma etapa para a outra.",
+      ),
+      link: "#contact",
+      label: t("Discuss this project", "Conversar sobre o projeto"),
+    },
     {
       image: iris,
       category: t("Biometrics", "Biometria"),

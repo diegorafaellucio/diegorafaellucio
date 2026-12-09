@@ -1041,3 +1041,216 @@ h1 span {
 .more-papers[open] summary svg {
   transform: rotate(45deg);
 }
+
+/* Recruiter overview */
+.location-copy {
+  display: grid;
+  gap: 6px;
+  line-height: 1.42;
+}
+.location-copy span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.location-copy svg {
+  flex: none;
+  color: var(--blue);
+}
+.location-copy span + span {
+  font-size: 13px;
+}
+.hero .intro .role,
+html[lang="pt-BR"] .hero .intro .role {
+  font-size: clamp(19px, 1.85vw, 26px);
+  text-wrap: balance;
+}
+.hero .cta {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cta .button.cv {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--blue) 34%, var(--line));
+  padding: 15px 18px;
+  color: var(--ink);
+  gap: 9px;
+}
+.cta .cv:hover {
+  background: color-mix(in srgb, var(--blue) 9%, var(--surface));
+  color: var(--blue);
+}
+.cv span {
+  font-size: 10px;
+  letter-spacing: 0.055em;
+  color: var(--blue);
+  font-weight: 750;
+}
+.cta .socials {
+  margin-left: 9px;
+  gap: 17px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 28px 0;
+}
+.metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  gap: 7px;
+  padding-inline: clamp(16px, 2.5vw, 40px);
+}
+.metrics div:first-child {
+  padding-left: 0;
+}
+.metrics div:last-child {
+  padding-right: 0;
+}
+.metrics div + div {
+  border-left: 1px solid var(--line);
+}
+.metrics dd {
+  margin: 0;
+  font: 800 clamp(34px, 3.3vw, 52px)/1.1 var(--display);
+  letter-spacing: -0.06em;
+  color: var(--blue);
+}
+.metrics dt {
+  line-height: 1.4;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .metrics dd {
+    animation: metric-enter 0.55s ease-out both;
+  }
+  .metrics div:nth-child(2) dd {
+    animation-delay: 0.09s;
+  }
+  .metrics div:nth-child(3) dd {
+    animation-delay: 0.18s;
+  }
+  .metrics div:nth-child(4) dd {
+    animation-delay: 0.27s;
+  }
+  @keyframes metric-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+.project-summary {
+  display: block;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 8px;
+  max-width: 52ch;
+}
+.cards {
+  align-items: start;
+  row-gap: 36px;
+}
+@media (min-width: 801px) {
+  .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cards .card {
+    grid-column: span 2;
+  }
+  .cards .card:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .cards .card:nth-child(-n + 2) .thumb {
+    aspect-ratio: 2.05;
+  }
+}
+@media (max-width: 1150px) {
+  .cta .socials {
+    width: 100%;
+    margin: 5px 0 0;
+    gap: 22px;
+  }
+  .hero .cta .button {
+    padding: 14px 17px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .hero .cta .cv {
+    padding: 13px 15px;
+  }
+  .metrics dt {
+    min-height: 2.8em;
+  }
+}
+@media (max-width: 800px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 0;
+    padding: 24px 0;
+  }
+  .metrics div:nth-child(odd) {
+    border: 0;
+    padding-left: 0;
+  }
+  .metrics div:nth-child(even) {
+    padding-right: 0;
+  }
+  .metrics dt {
+    font-size: 13px;
+    min-height: 0;
+    text-wrap: balance;
+  }
+  .metrics div {
+    justify-content: end;
+    padding-inline: 18px;
+  }
+  .location-copy {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .location-copy span + span {
+    font-size: 12px;
+    max-width: 240px;
+  }
+  .hero .intro .role,
+  html[lang="pt-BR"] .hero .intro .role {
+    font-size: clamp(20px, 4vw, 24px);
+  }
+  .cta .socials {
+    width: auto;
+    margin: 0 0 0 5px;
+  }
+}
+@media (max-width: 560px) {
+  .hero .cta {
+    gap: 10px;
+  }
+  .cta .socials {
+    width: 100%;
+    margin: 10px 0 0 2px;
+  }
+}
+@media (max-width: 370px) {
+  .hero .cta .button {
+    padding: 13px 12px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .hero .cta .button.cv {
+    padding: 12px 10px;
+  }
+  .metrics dt {
+    font-size: 12px;
+  }
+}
