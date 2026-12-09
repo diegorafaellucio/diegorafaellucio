@@ -1,0 +1,241 @@
+{
+  "experience": [
+    {
+      "period": "jan 2024 – atual",
+      "role": "Engenheiro sênior de machine learning e desenvolvedor backend",
+      "title": "Tokenology (Miami, EUA)",
+      "bullets": [
+        "Liderei o desenvolvimento de sistemas de reconhecimento facial e prova de vida com Vision Transformers e modelos de atenção.",
+        "Implementei a detecção de fraudes na prova de vida, incluindo deepfakes e ataques de apresentação.",
+        "Criei fluxos de verificação biométrica de alta precisão e baixa latência com PyTorch e ONNX Runtime.",
+        "Integrei a verificação biométrica a microsserviços em Spring Boot para aumentar a segurança e a escalabilidade.",
+        "Implantei uma solução distribuída de cache e gerenciamento de sessões que reduziu em 40% o tempo de resposta das APIs."
+      ],
+      "tech": "Python (PyTorch, ONNX, FastAPI), Java (Spring Boot), Docker, AWS, Redis"
+    },
+    {
+      "period": "jan 2023 – dez 2023",
+      "role": "Consultor de machine learning",
+      "title": "Tokenology (Miami, EUA)",
+      "bullets": [
+        "Desenvolvi modelos de reconhecimento facial com ArcFace e CosFace para cenários desafiadores.",
+        "Implementei a prova de vida com redes neurais profundas para analisar movimentos e expressões faciais.",
+        "Criei APIs escaláveis com FastAPI para processar verificações biométricas de forma assíncrona.",
+        "Otimizei a inferência em tempo real com ONNX Runtime e TensorRT.",
+        "Implementei um sistema de publicação e assinatura de mensagens e um cache de previsões dos modelos, melhorando o desempenho em 35%."
+      ],
+      "tech": "Python (PyTorch, TensorRT, FastAPI), Java (Spring Boot), Docker, AWS"
+    },
+    {
+      "period": "jan 2024 – ago 2025",
+      "role": "Consultor sênior de inteligência artificial",
+      "title": "Ecotrace (Vinhedo, Brasil)",
+      "bullets": [
+        "Liderei projetos de expansão e otimização do sistema de visão computacional para novas unidades industriais.",
+        "Orientei a equipe de machine learning e visão computacional, compartilhando conhecimentos técnicos e boas práticas.",
+        "Desenvolvi novas funcionalidades e otimizei o sistema de classificação de carcaças.",
+        "Projetei soluções com bancos de dados de grafos para rastrear produtos e analisar as relações entre eles."
+      ],
+      "tech": "Python (PyTorch, OpenCV, Django), Docker, Kubernetes, AWS, Neo4j"
+    },
+    {
+      "period": "nov 2023 – dez 2023",
+      "role": "Engenheiro sênior de inteligência artificial",
+      "title": "Ecotrace (Vinhedo, Brasil)",
+      "bullets": [
+        "Liderei a expansão do sistema de visão computacional para várias unidades industriais.",
+        "Otimizei o fluxo de inferência e reduzi em 35% o tempo de processamento.",
+        "Desenvolvi novos módulos de análise de qualidade e rastreabilidade de produtos.",
+        "Coordenei a equipe de machine learning e visão computacional e defini processos e métodos de desenvolvimento.",
+        "Combinei cache e bancos de dados de grafos em redes de rastreabilidade, tornando as consultas 50% mais rápidas."
+      ],
+      "tech": "Python (PyTorch, OpenCV, Django), Docker, Kubernetes, AWS, CUDA, Neo4j"
+    },
+    {
+      "period": "nov 2022 – out 2023",
+      "role": "Consultor de visão computacional",
+      "title": "Ecotrace (Vinhedo, Brasil)",
+      "bullets": [
+        "Desenvolvi um sistema de visão computacional para classificar carcaças bovinas automaticamente, com ganho de 25% na eficiência do processamento.",
+        "Implementei a segmentação de imagens e a análise de qualidade com scikit-image e PIL.",
+        "Criei uma API REST em Django para integrar o sistema de visão computacional ao ERP.",
+        "Otimizei a inferência em tempo real com CUDA e TensorRT.",
+        "Implantei um cache de modelos e resultados que reduziu em 60% a carga no banco de dados e acelerou as respostas das APIs."
+      ],
+      "tech": "Python (PyTorch, OpenCV, Django, scikit-image, PIL), Docker, Kubernetes, AWS, CUDA, TensorRT, Redis, Neo4j"
+    },
+    {
+      "period": "jan 2023 – out 2023",
+      "role": "Consultor de machine learning",
+      "title": "Hypeone (Curitiba, Brasil)",
+      "bullets": [
+        "Atuei como consultor técnico e mentor das equipes de machine learning e desenvolvimento.",
+        "Otimizei a arquitetura de microsserviços com Spring Boot e Spring Cloud.",
+        "Aprimorei os serviços de processamento de transações financeiras com Java e Spring.",
+        "Desenvolvi novas funcionalidades para a web com Angular e TypeScript.",
+        "Projetei soluções de backend com cache e bancos de dados de grafos para detectar padrões de fraude, aumentando a velocidade de processamento em 45%."
+      ],
+      "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, AWS, Redis, Neo4j"
+    },
+    {
+      "period": "mai 2021 – dez 2022",
+      "role": "Engenheiro de software sênior",
+      "title": "Hypeone (Curitiba, Brasil)",
+      "bullets": [
+        "Desenvolvi um sistema financeiro completo em Java com Spring Boot, incluindo módulos de processamento de transações e análise de risco.",
+        "Implementei uma arquitetura de microsserviços com Spring Cloud, Service Discovery e API Gateway.",
+        "Criei modelos de machine learning com scikit-learn e PyCaret para automatizar processos financeiros.",
+        "Desenvolvi interfaces web responsivas com Angular e TypeScript.",
+        "Integrei sistemas com Apache Kafka para processamento assíncrono e em tempo real.",
+        "Projetei uma solução distribuída de cache e gerenciamento de sessões que reduziu em 70% as consultas ao banco nos períodos de pico de transações."
+      ],
+      "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, Docker, Redis, Neo4j"
+    },
+    {
+      "period": "out 2016 – mai 2022",
+      "role": "Pesquisador de doutorado",
+      "title": "Universidade Federal do Paraná (VRI) (Curitiba, Brasil)",
+      "bullets": [
+        "Desenvolvi modelos de aprendizado profundo com PyTorch e TensorFlow para reconhecimento biométrico da região periocular.",
+        "Implementei técnicas avançadas de processamento de imagens e visão computacional.",
+        "Publiquei artigos em periódicos e conferências de alto impacto.",
+        "Colaborei em projetos internacionais de pesquisa em biometria."
+      ],
+      "tech": "Python (PyTorch, TensorFlow, OpenCV), Docker, CUDA"
+    },
+    {
+      "period": "out 2018 – mai 2021",
+      "role": "Cientista de dados sênior",
+      "title": "Wasys (Curitiba, Brasil)",
+      "bullets": [
+        "Desenvolvi módulos financeiros e de controle de estoque para um ERP em Java com JSF e Spring Boot.",
+        "Implementei uma arquitetura de microsserviços com Spring Boot.",
+        "Criei um fluxo de reconhecimento óptico de caracteres (OCR) com TensorFlow e OpenCV que aumentou a precisão em 18%.",
+        "Desenvolvi interfaces web com JSF, PrimeFaces e Bootstrap.",
+        "Integrei sistemas com APIs REST e serviços de mensageria do Apache Kafka.",
+        "Modelei relações de negócio no Neo4j para análise de dados, com melhoria de 30% na tomada de decisões.",
+        "Implantei cache e gerenciamento de sessões, melhorando em 55% a capacidade de resposta do sistema durante acessos simultâneos."
+      ],
+      "tech": "Java (Spring Boot, JSF, Hibernate), Python (TensorFlow, OpenCV), Docker, Kubernetes, Apache Kafka, Neo4j, Redis"
+    },
+    {
+      "period": "out 2016 – dez 2020",
+      "role": "Engenheiro de software sênior",
+      "title": "Unicesumar (Maringá, Brasil)",
+      "bullets": [
+        "Criei um sistema de reconhecimento facial para monitorar provas on-line e reduzir fraudes acadêmicas.",
+        "Desenvolvi modelos preditivos para identificar alunos em risco de evasão, reduzindo a taxa de evasão em 87%.",
+        "Criei painéis de indicadores acadêmicos com Plotly e Streamlit.",
+        "Desenvolvi uma API REST em Django para integrar o reconhecimento facial ao ambiente virtual de aprendizagem (LMS).",
+        "Modelei padrões de comportamento dos alunos em bancos de dados de grafos para melhorar as intervenções preventivas.",
+        "Implantei um cache de dados de sessão dos alunos para reduzir a carga no banco de dados e acelerar as respostas do sistema."
+      ],
+      "tech": "Python (PyTorch, scikit-learn, Django, OpenCV, Pandas, Plotly, Streamlit), Docker, AWS, Redis, Neo4j"
+    },
+    {
+      "period": "fev 2014 – ago 2016",
+      "role": "Pesquisador de mestrado",
+      "title": "Universidade Estadual de Maringá (Maringá, Brasil)",
+      "bullets": [
+        "Desenvolvi uma aplicação de visão computacional para classificar automaticamente espécies de aves a partir de suas vocalizações.",
+        "Usei técnicas de processamento de sinais para converter gravações de áudio em espectrogramas.",
+        "Extraí descritores de textura e treinei modelos de classificação com máquinas de vetores de suporte (SVM)."
+      ],
+      "tech": "Python, MATLAB, OpenCV, scikit-learn, librosa"
+    },
+    {
+      "period": "jan 2014 – dez 2016",
+      "role": "Pesquisador sênior em biometria e desenvolvedor full stack",
+      "title": "Seebot (Maringá, Brasil)",
+      "bullets": [
+        "Desenvolvi algoritmos de visão computacional em Python com OpenCV para sistemas biométricos.",
+        "Implementei sistemas embarcados em Raspberry Pi para capturar e processar imagens em tempo real.",
+        "Criei interfaces web em PHP e Java para visualizar e gerenciar dados biométricos.",
+        "Integrei placas Arduino ao software para automatizar a coleta de dados biométricos."
+      ],
+      "tech": "Python (OpenCV, scikit-learn), Java, PHP, Arduino, Raspberry Pi"
+    },
+    {
+      "period": "ago 2013 – fev 2014",
+      "role": "Desenvolvedor júnior",
+      "title": "Elotech Informática e Sistemas Ltda (Maringá, Brasil)",
+      "bullets": [
+        "Desenvolvi soluções em Adobe Flex e Java para um portal da transparência.",
+        "Colaborei com a equipe na integração de novas funcionalidades.",
+        "Apliquei boas práticas de programação para melhorar o desempenho e a experiência do usuário."
+      ],
+      "tech": "Adobe Flex, Java, JSP, JSF, JSTL, MySQL"
+    },
+    {
+      "period": "mar 2012 – dez 2013",
+      "role": "Desenvolvedor júnior",
+      "title": "Visãonet Telecom (Goioerê, Brasil)",
+      "bullets": [
+        "Desenvolvi novas funcionalidades para sistemas web internos em Java e PHP.",
+        "Fiz a manutenção de lojas virtuais na plataforma Magento.",
+        "Trabalhei com a equipe para manter os sistemas em operação durante as atualizações."
+      ],
+      "tech": "Java, PHP, MAGENTO, MySQL"
+    },
+    {
+      "period": "abr 2011 – mar 2012",
+      "role": "Analista de suporte a sistemas",
+      "title": "Visãonet Telecom (Goioerê, Brasil)",
+      "bullets": [
+        "Implantei sistemas de automação comercial para agilizar as operações.",
+        "Desenvolvi funcionalidades de software a pedido dos clientes.",
+        "Trabalhei com as equipes para integrar as novas funcionalidades aos sistemas existentes."
+      ],
+      "tech": "Delphi, Firebird, Java, PHP, MySQL"
+    },
+    {
+      "period": "jul 2008 – abr 2010",
+      "role": "Operador de teleatendimento",
+      "title": "Visãonet Telecom (Goioerê, Brasil)",
+      "bullets": [
+        "Prestei suporte por telefone para resolver problemas de acesso à internet.",
+        "Ajudei a corrigir falhas e aprimorar os produtos da empresa.",
+        "Contribuí para agilizar o atendimento ao cliente."
+      ],
+      "tech": "PHP, MySQL, Elastix"
+    },
+    {
+      "period": "jan 2006 – jun 2008",
+      "role": "Auxiliar de serviços gerais",
+      "title": "Papelaria Famsit (Goioerê, Brasil)",
+      "bullets": [
+        "Realizei tarefas de limpeza, fiz fotocópias e atendi clientes.",
+        "Mantive o ambiente de trabalho limpo e organizado.",
+        "Ajudei a agilizar as atividades da papelaria e a melhorar o atendimento aos clientes."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "2016 – 2022",
+      "role": "Doutorado",
+      "title": "Doutorado em Ciência da Computação — Universidade Federal do Paraná",
+      "desc": "Curitiba, Paraná, Brasil"
+    },
+    {
+      "period": "2014 – 2016",
+      "role": "Mestrado",
+      "title": "Mestrado em Ciência da Computação — Universidade Estadual de Maringá",
+      "desc": "Maringá, Paraná, Brasil"
+    },
+    {
+      "period": "2008 – 2011",
+      "role": "Graduação",
+      "title": "Graduação em Tecnologia em Sistemas para Internet — Universidade Tecnológica Federal do Paraná",
+      "desc": "Campo Mourão, Paraná, Brasil"
+    }
+  ],
+  "skillGroups": [
+    "Desenvolvimento backend",
+    "Bancos de dados",
+    "Ecossistema Python",
+    "DevOps",
+    "Desenvolvimento web",
+    "Métodos e ferramentas"
+  ]
+}

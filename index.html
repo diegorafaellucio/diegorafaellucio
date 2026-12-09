@@ -1,126 +1,18 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,700;0,900;1,300;1,700;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@master/devicon.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=20260109">
-  <script defer src="js/app.js?v=20260109"></script>
-  <style>
-    #skills .skill-badges .skill-icon {
-      width: 54px !important;
-      height: 54px !important;
-      min-width: 54px !important;
-      min-height: 54px !important;
-      max-width: 54px !important;
-      max-height: 54px !important;
-      flex: 0 0 54px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    #skills .skill-badges img {
-      width: 34px !important;
-      height: 34px !important;
-      max-width: 34px !important;
-      max-height: 34px !important;
-      object-fit: contain !important;
-      display: block !important;
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div id="topbar-inner" class="topbar-inner"></div>
-  </header>
-
-  <main id="top" class="page">
-    <div id="sections"></div>
-
-    <footer class="footer">
-      <span>© <span id="year"></span> Diego Rafael Lucio</span>
-    </footer>
-  </main>
-  <script src="https://unpkg.com/ionicons@5.1.2/dist/ionicons.js"></script>
-  <script>
-    (function () {
-      function initPage() {
-      var year = document.getElementById('year');
-      if (year) year.textContent = String(new Date().getFullYear());
-
-      var copyBtn = document.getElementById('copy-email');
-      var emailLink = document.getElementById('email-link');
-      var feedback = document.getElementById('copy-feedback');
-
-      function announce(text) {
-        if (!feedback) return;
-        feedback.textContent = text;
-        setTimeout(function () { feedback.textContent = ''; }, 1500);
-      }
-
-      if (copyBtn && emailLink) {
-        copyBtn.addEventListener('click', function () {
-          var email = emailLink.textContent || '';
-          if (!email) return;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(function () {
-              announce('Email copied');
-            }).catch(function () {
-              announce('Copy failed');
-            });
-          } else {
-            try {
-              var t = document.createElement('textarea');
-              t.value = email;
-              t.style.position = 'fixed';
-              t.style.opacity = '0';
-              document.body.appendChild(t);
-              t.select();
-              document.execCommand('copy');
-              document.body.removeChild(t);
-              announce('Email copied');
-            } catch (e) {
-              announce('Copy failed');
-            }
-          }
-        });
-      }
-
-      var els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(function (el) { el.classList.add('is-visible'); });
-        return;
-      }
-
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      els.forEach(function (el) { io.observe(el); });
-
-      setTimeout(function () {
-        els.forEach(function (el) {
-          if (!el.classList.contains('is-visible')) {
-            el.classList.add('is-visible');
-          }
-        });
-      }, 1200);
-      }
-
-      var ready = window.__contentReady;
-      if (ready && typeof ready.then === 'function') {
-        ready.then(initPage).catch(initPage);
-      } else {
-        initPage();
-      }
-    })();
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diego Rafael Lucio | Machine Learning & Computer Vision</title>
+    <meta
+      name="description"
+      content="Diego Rafael Lucio, PhD. Machine learning engineer and researcher in computer vision, biometrics and backend systems in Maringá, Brazil. Explore projects, experience and research."
+    />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://diegorafaellucio.com/" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

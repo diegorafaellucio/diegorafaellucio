@@ -1,0 +1,462 @@
+import React, { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  ArrowUp,
+  Check,
+  Copy,
+  GraduationCap,
+  Menu,
+  X,
+  Search,
+  Plus,
+  Minus,
+  Pause,
+  Play,
+  Move,
+  MapPin,
+  Globe2,
+} from "lucide-react";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/manrope/index.css";
+import "./style.css";
+import data from "../data/content.json";
+import pt from "../data/pt.json";
+import portrait from "../img/profile.jpg";
+import Sculpture from "./Sculpture";
+import { projects } from "./projects";
+
+const { about, sections } = data;
+const { email, phone, phoneHref } = about.details;
+const scholar = about.quickLinks[2].href;
+const papers = [
+  ...new Map(
+    sections.publications
+      .filter((p) => !p.venue.startsWith("(vol "))
+      .slice()
+      .reverse()
+      .map((p) => [p.title.toLowerCase(), p]),
+  ).values(),
+].reverse();
+papers.sort((a, b) => b.year - a.year);
+function Socials() {
+  return (
+    <div className="socials">
+      {about.quickLinks.map(({ href, label }, i) => {
+        const [w, h, , , path] = [faGithub, faLinkedin][i]?.icon ?? [];
+        return (
+          <a
+            key={label}
+            href={href.replace("www.github", "github")}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={label}
+            title={label}
+          >
+            {i === 2 ? (
+              <GraduationCap size={26} />
+            ) : (
+              <svg
+                width="21"
+                height="21"
+                viewBox={`0 0 ${w} ${h}`}
+                fill="currentColor"
+              >
+                <path d={path} />
+              </svg>
+            )}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+function Artwork({ t }) {
+  const [paused, set] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  return (
+    <div className="art">
+      <div className="field">
+        <Sculpture paused={paused} />
+      </div>
+      <div className="caption">
+        <Move size={14} />
+        {t("Drag to rotate", "Arraste para girar")}
+        <button
+          className="round"
+          onClick={() => set(!paused)}
+          aria-label={
+            paused
+              ? t("Play animation", "Iniciar animação")
+              : t("Pause animation", "Pausar animação")
+          }
+        >
+          {paused ? <Play size={14} /> : <Pause size={14} />}
+        </button>
+      </div>
+    </div>
+  );
+}
+function Work({ t }) {
+  const [active, select] = useState(null);
+  const dialog = useRef(null);
+  const item = projects(t)[active];
+  return (
+    <section id="work">
+      <h2>{t("Selected work", "Projetos em destaque")}</h2>
+      <div className="cards">
+        {projects(t).map((p, i) => (
+          <button
+            className="card"
+            key={p.image}
+            onClick={() => {
+              select(i);
+              dialog.current.showModal();
+            }}
+          >
+            <span className="thumb">
+              <img src={p.image} alt="" />
+              <span className="open">
+                <ArrowUpRight size={21} />
+              </span>
+            </span>
+            <small>{p.category}</small>
+            <strong>{p.title}</strong>
+          </button>
+        ))}
+      </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby="project-title"
+        onClose={() => select(null)}
+        onClick={(e) => {
+          if (e.target === dialog.currentTarget) dialog.current.close();
+        }}
+      >
+        {item && (
+          <article>
+            <button
+              className="close round"
+              aria-label={t("Close", "Fechar")}
+              onClick={() => dialog.current.close()}
+            >
+              <X />
+            </button>
+            <img src={item.image} alt="" />
+            <div>
+              <small>{item.org}</small>
+              <h2 id="project-title">{item.title}</h2>
+              <p>{item.body}</p>
+              <div className="tags">
+                {item.tags.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </div>
+              <a
+                className="more"
+                href={item.link}
+                onClick={() => dialog.current.close()}
+              >
+                {item.label}
+                <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </article>
+        )}
+      </dialog>
+    </section>
+  );
+}
+function History({ t, br }) {
+  const [all, show] = useState(false);
+  const { experience, education } = br ? pt : sections;
+  return (
+    <section id="experience">
+      <h2>{t("Experience", "Experiência")}</h2>
+      {experience.slice(0, all ? undefined : 5).map((job, i) => (
+        <details key={i}>
+          <summary>
+            <span className="period">{job.period}</span>
+            <strong>{job.title.split(" (")[0]}</strong>
+            <span>{job.role}</span>
+            <Plus size={19} />
+          </summary>
+          <div className="detail">
+            <b>{job.title}</b>
+            <ul>
+              {job.bullets.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <p>{job.tech}</p>
+          </div>
+        </details>
+      ))}
+      <button className="more" onClick={() => show(!all)} aria-expanded={all}>
+        {all ? <Minus size={16} /> : <Plus size={16} />}
+        {all
+          ? t("Show less", "Mostrar menos")
+          : t("All positions", "Todos os cargos") +
+            " (" +
+            experience.length +
+            ")"}
+      </button>
+      <h3>{t("Education", "Formação")}</h3>
+      {education.map((e) => (
+        <div className="degree" key={e.period}>
+          <span className="period">{e.period}</span>
+          <div>
+            <strong>{e.title}</strong>
+            <p>{e.desc}</p>
+          </div>
+        </div>
+      ))}
+      <h3>{t("Technical skills", "Competências técnicas")}</h3>
+      <div className="skills">
+        {sections.skills.map((s, i) => (
+          <div key={s.group}>
+            <strong>{br ? pt.skillGroups[i] : s.group}</strong>
+            <p>{s.items.map((x) => x.label).join(" · ")}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+function Research({ t }) {
+  const [q, query] = useState(""),
+    [year, setYear] = useState(""),
+    [limit, setLimit] = useState(4);
+  const filtered = papers.filter(
+    (p) =>
+      (!year || p.year === year) &&
+      (p.title + " " + p.venue).toLowerCase().includes(q.trim().toLowerCase()),
+  );
+  return (
+    <section id="research">
+      <div className="row">
+        <h2>{t("Publications", "Publicações")}</h2>
+        <a href={scholar} className="more">
+          Google Scholar <ArrowUpRight size={18} />
+        </a>
+      </div>
+      <div className="filters">
+        <label>
+          <Search size={19} />
+          <input
+            type="search"
+            aria-label={t("Search publications", "Buscar publicações")}
+            placeholder={t(
+              "Search by title or journal",
+              "Buscar por título ou revista",
+            )}
+            value={q}
+            onChange={(e) => {
+              query(e.target.value);
+              setLimit(4);
+            }}
+          />
+        </label>
+        <select
+          aria-label={t("Year", "Ano")}
+          value={year}
+          onChange={(e) => {
+            setYear(e.target.value);
+            setLimit(4);
+          }}
+        >
+          <option value="">{t("All years", "Todos os anos")}</option>
+          {[...new Set(papers.map((p) => p.year))].map((y) => (
+            <option key={y}>{y}</option>
+          ))}
+        </select>
+      </div>
+      {filtered.slice(0, limit).map((p) => (
+        <a
+          className="paper"
+          key={p.title}
+          href={
+            "https://scholar.google.com/scholar?q=" +
+            encodeURIComponent(p.title)
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="period">{p.year}</span>
+          <div>
+            <strong>{p.title}</strong>
+            {p.venue !== "—" && <p>{p.venue}</p>}
+          </div>
+          <ArrowUpRight size={21} />
+        </a>
+      ))}
+      {!filtered.length && (
+        <p role="status">
+          {t(
+            "No matches. Try another title or year.",
+            "Nenhum resultado. Tente outro título ou ano.",
+          )}
+        </p>
+      )}
+      {filtered.length > 4 && (
+        <button
+          className="more"
+          onClick={() => setLimit(limit === 4 ? filtered.length : 4)}
+        >
+          {limit === 4 ? <Plus size={17} /> : <Minus size={17} />}
+          {limit === 4
+            ? t("Show all results", "Ver todos os resultados") +
+              " (" +
+              filtered.length +
+              ")"
+            : t("Show less", "Mostrar menos")}
+        </button>
+      )}
+    </section>
+  );
+}
+function Contact({ t }) {
+  const [status, setStatus] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus(t("Copied", "Copiado"));
+    } catch {
+      setStatus(
+        t("Select the email to copy it", "Selecione o e-mail para copiar"),
+      );
+    }
+    setTimeout(() => setStatus(""), 2400);
+  }
+  return (
+    <footer id="contact">
+      <div className="wrap">
+        <h2>{t("Get in touch", "Entre em contato")}</h2>
+        <div className="email">
+          <a href={"mailto:" + email}>{email}</a>
+          <button
+            className="round"
+            aria-label={t("Copy email", "Copiar e-mail")}
+            onClick={copy}
+          >
+            {status ? <Check size={17} /> : <Copy size={17} />}
+          </button>
+          <span role="status">{status}</span>
+        </div>
+        <a href={phoneHref}>{phone}</a>
+        <div className="row">
+          <Socials />
+          <a href="#top">
+            {t("Back to top", "Voltar ao topo")}
+            <ArrowUp size={16} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+function App() {
+  const [br, setBr] = useState(() =>
+    (localStorage.getItem("language") || navigator.language).startsWith("pt"),
+  );
+  const [menu, toggle] = useState(false);
+  const t = (en, pt) => (br ? pt : en);
+  useEffect(() => {
+    document.documentElement.lang = br ? "pt-BR" : "en";
+    localStorage.setItem("language", document.documentElement.lang);
+  }, [br]);
+  const links = [
+    ["top", t("About", "Sobre")],
+    ["work", t("Work", "Projetos")],
+    ["experience", t("Experience", "Experiência")],
+    ["research", t("Research", "Pesquisa")],
+  ];
+  return (
+    <div id="top">
+      <header>
+        <div className="wrap bar">
+          <a href="#top" className="brand" onClick={() => toggle(false)}>
+            <img src="/mark.svg" alt="" />
+            Diego Lucio
+          </a>
+          <nav className={menu ? "visible" : ""}>
+            {links.map(([id, label]) => (
+              <a key={id} href={"#" + id} onClick={() => toggle(false)}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="actions">
+            <button
+              className="lang"
+              aria-label={t("Mudar para português", "Switch to English")}
+              onClick={() => setBr(!br)}
+            >
+              <Globe2 size={16} />
+              {br ? "EN" : "PT"}
+            </button>
+            <a
+              className="button dark"
+              href="#contact"
+              onClick={() => toggle(false)}
+            >
+              {t("Contact", "Contato")}
+              <ArrowUpRight size={17} />
+            </a>
+            <button
+              className="menu"
+              aria-expanded={menu}
+              aria-label="Menu"
+              onClick={() => toggle(!menu)}
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+      </header>
+      <main className="wrap">
+        <div className="hero">
+          <div className="intro">
+            <div className="location">
+              <img src={portrait} alt={about.name} />
+              <MapPin size={15} />
+              Maringá, {t("Brazil", "Brasil")}
+            </div>
+            <h1>
+              Diego Rafael
+              <br />
+              Lucio<span>.</span>
+            </h1>
+            <h3>
+              {t(
+                "ML Engineer & AI Researcher",
+                "Engenheiro de ML e pesquisador em IA",
+              )}
+            </h3>
+            <p>
+              {t(
+                "I build computer vision systems and the backend services that run them. PhD in Computer Science, with a focus on biometrics.",
+                "Desenvolvo sistemas de visão computacional e os serviços de backend que os sustentam. Sou doutor em Ciência da Computação, com foco em biometria.",
+              )}
+            </p>
+            <div className="cta">
+              <a className="button" href="#work">
+                {t("Explore work", "Ver projetos")} <ArrowDown size={18} />
+              </a>
+              <Socials />
+            </div>
+          </div>
+          <Artwork t={t} />
+        </div>
+        <Work t={t} />
+        <History t={t} br={br} />
+        <Research t={t} />
+      </main>
+      <Contact t={t} />
+    </div>
+  );
+}
+createRoot(document.querySelector("#root")).render(<App />);
