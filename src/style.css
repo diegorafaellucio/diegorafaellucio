@@ -78,7 +78,6 @@ nav,
 .socials,
 .location,
 .row,
-.caption,
 .round,
 .open,
 .more,
@@ -146,9 +145,6 @@ nav {
   display: none;
 }
 .hero {
-  display: grid;
-  grid-template-columns: 51% 49%;
-  align-items: center;
   padding: clamp(38px, 3.2vw, 54px) 0 clamp(40px, 3.6vw, 60px);
 }
 .location {
@@ -223,32 +219,31 @@ li {
 .socials a:hover {
   transform: translateY(-2px);
 }
-.art {
-  position: relative;
-  align-self: stretch;
-  min-height: 400px;
-}
-.field {
-  position: absolute;
-  inset: -2% -3% 9%;
-}
-.art:before {
-  content: "";
-  position: absolute;
-  inset: -5% 0;
-  background: radial-gradient(#b2c1e3 0.8px, transparent 1px) center/19px 19px;
-  mask-image: radial-gradient(ellipse, #000 10%, transparent 73%);
-  pointer-events: none;
-}
-.caption {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: 9px;
-  font-size: 12px;
-  white-space: nowrap;
-  color: var(--muted);
+@media (min-width: 621px) {
+  .intro {
+    text-align: center;
+  }
+  .intro .location,
+  .hero .cta,
+  .hero .socials {
+    justify-content: center;
+  }
+  .intro .location-copy {
+    text-align: left;
+  }
+  .hero .intro > p {
+    margin-inline: auto;
+  }
+  .hero .intro > p:not(.role) {
+    max-width: 68ch;
+    text-wrap: balance;
+  }
+  .hero .intro h1 {
+    font-size: clamp(56px, 7vw, 94px);
+  }
+  .hero .cta .socials {
+    width: auto;
+  }
 }
 .round,
 .open {
@@ -258,9 +253,7 @@ li {
   height: 34px;
   border: 1px solid #cfd7e4;
 }
-.caption button {
-  margin-left: 6px;
-}
+
 .round:hover {
   background: white;
   color: var(--blue);
@@ -540,12 +533,6 @@ footer a:hover {
   .hero h1 {
     font-size: 7.6vw;
   }
-  .art {
-    min-height: 340px;
-  }
-  .field {
-    inset: -3% -4% 4%;
-  }
   .skills {
     grid-template-columns: 1fr 1fr;
   }
@@ -579,7 +566,6 @@ footer a:hover {
     gap: 24px;
   }
   .hero {
-    grid-template-columns: 1fr;
     padding: 30px 0 34px;
   }
   .intro > p:not(.role) {
@@ -587,14 +573,6 @@ footer a:hover {
   }
   .hero h1 {
     font-size: clamp(51px, 13vw, 80px);
-  }
-  .art {
-    height: min(87vw, 440px);
-    min-height: 0;
-    margin-top: 25px;
-  }
-  .field {
-    inset: -2% 0 11%;
   }
   .cards,
   .skills {
@@ -769,9 +747,7 @@ html[data-theme="dark"] {
 [data-theme="dark"] footer {
   background: #060b15;
 }
-[data-theme="dark"] .art:before {
-  opacity: 0.5;
-}
+
 [data-theme="dark"] .round {
   border-color: #485675;
 }

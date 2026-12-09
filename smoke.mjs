@@ -161,25 +161,7 @@ try {
       await page.locator("html").getAttribute("lang"),
       locale === "pt-BR" ? "pt-BR" : "en",
     );
-    if (width === 1440) {
-      const canvas = page.locator("canvas");
-      const before = await canvas.evaluate((c) => c.toDataURL());
-      await page.locator(".caption button").click();
-      await page.waitForFunction(
-        (img) => document.querySelector("canvas").toDataURL() !== img,
-        before,
-      );
-      await page.locator(".caption button").click();
-      const bounds = await canvas.boundingBox();
-      const x = bounds.x + bounds.width / 2,
-        y = bounds.y + bounds.height / 2;
-      const frozen = await canvas.evaluate((c) => c.toDataURL());
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-      await page.mouse.move(x + 60, y + 55);
-      await page.mouse.up();
-      assert.ok((await canvas.evaluate((c) => c.toDataURL())) !== frozen);
-    }
+    assert.equal(await page.locator("canvas, .art, .caption").count(), 0);
     assert.equal(
       await page.locator("html").getAttribute("data-theme"),
       "light",

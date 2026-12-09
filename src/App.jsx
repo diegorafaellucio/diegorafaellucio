@@ -12,9 +12,6 @@ import {
   X,
   Search,
   Plus,
-  Pause,
-  Play,
-  Move,
   MapPin,
   Download,
   Globe2,
@@ -31,7 +28,6 @@ import data from "../data/content.json";
 import pt from "../data/pt.json";
 import portrait from "../img/profile.jpg";
 import Highlights from "./Highlights";
-import Sculpture from "./Sculpture";
 import { projects } from "./projects";
 
 const { about, sections } = data;
@@ -76,45 +72,6 @@ function Socials() {
           </a>
         );
       })}
-    </div>
-  );
-}
-function Artwork({ t, dark }) {
-  const [paused, set] = useState(true);
-  useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => set(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-  return (
-    <div className="art">
-      <div
-        className="field"
-        role="img"
-        aria-label={t(
-          "An interactive iris made of blue and violet particles",
-          "Íris interativa feita de partículas azuis e violetas",
-        )}
-      >
-        <Sculpture paused={paused} dark={dark} />
-      </div>
-      <div className="caption">
-        <Move size={14} />
-        {t("Drag to rotate", "Arraste para girar")}
-        <button
-          className="round"
-          onClick={() => set(!paused)}
-          aria-label={
-            paused
-              ? t("Play animation", "Iniciar animação")
-              : t("Pause animation", "Pausar animação")
-          }
-        >
-          {paused ? <Play size={14} /> : <Pause size={14} />}
-        </button>
-      </div>
     </div>
   );
 }
@@ -590,8 +547,7 @@ export default function App({ br, onLanguageChange }) {
               </div>
             </div>
             <h1>
-              Diego Rafael <br />
-              Lucio<span>.</span>
+              Diego Rafael Lucio<span>.</span>
             </h1>
             <p className="role">
               {t(
@@ -624,7 +580,6 @@ export default function App({ br, onLanguageChange }) {
               <Socials />
             </div>
           </div>
-          <Artwork t={t} dark={dark} />
         </div>
         <Metrics t={t} />
         <Work t={t} />
