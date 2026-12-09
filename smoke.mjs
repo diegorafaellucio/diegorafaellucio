@@ -205,6 +205,20 @@ try {
       .locator("#work")
       .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     await page.screenshot({ path: ".test-projects-" + width + ".png" });
+    assert.equal(await page.locator(".card .tags").count(), 8);
+    assert.equal(
+      await page
+        .locator(".card .du-badge")
+        .first()
+        .evaluate((el) => getComputedStyle(el).display),
+      "flex",
+    );
+    assert.equal(
+      await page
+        .locator(".metrics")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      true,
+    );
     const groups = page.locator(".work-filters button");
     for (const index of [1, 2, 3, 4, 0]) {
       await groups.nth(index).click();
@@ -247,6 +261,20 @@ try {
         fixed,
       );
       assert.equal(await body.evaluate((el) => el.scrollTop), 0);
+      assert.equal(
+        await page.locator(".pager progress").evaluate((el) => el.value),
+        ((i + 1) % 8) + 1,
+      );
+      assert.ok(
+        await page
+          .locator("dialog .close")
+          .evaluate(
+            (el) =>
+              el.getBoundingClientRect().bottom <=
+              document.querySelector("dialog article").getBoundingClientRect()
+                .top,
+          ),
+      );
     }
     await page.keyboard.press("Escape");
     for (const card of await page.locator(".card").all()) {

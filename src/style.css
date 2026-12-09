@@ -280,13 +280,49 @@ h2 {
 }
 .card {
   text-align: left;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px #0c225406;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
+.card:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--blue) 58%, var(--line));
+  box-shadow: 0 10px 24px #0c225411;
+}
+.card .du-card-body {
+  padding: clamp(18px, 1.7vw, 26px);
+  flex: 1;
+  gap: 0;
+  align-items: flex-start;
+}
+.card small {
+  margin: 0 0 8px;
+  line-height: 1.45;
+  font-size: 11px;
+}
+.card strong {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.card .tags {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.card .project-summary {
+  max-width: 64ch;
+}
+
 .thumb {
   display: block;
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  aspect-ratio: 1.56;
+  border-radius: 17px 17px 0 0;
+  aspect-ratio: 1.72;
   background: #e9edf4;
 }
 .thumb img,
@@ -297,10 +333,9 @@ article > img {
   transition: transform 0.5s;
 }
 .card:hover img {
-  transform: scale(1.06);
+  transform: scale(1.035);
 }
-.open,
-.close {
+.open {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -338,7 +373,7 @@ dialog {
 }
 dialog[open] {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 dialog article {
   overflow-y: auto;
@@ -347,9 +382,27 @@ dialog article {
 dialog article:focus-visible {
   outline-offset: -3px;
 }
-dialog .close {
-  z-index: 1;
-  right: 22px;
+.project-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px 9px 22px;
+}
+.project-heading small {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0;
+}
+.project-heading .close {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  background: color-mix(in srgb, var(--muted) 8%, var(--surface));
+  border: 0;
+}
+.project-heading .close svg {
+  width: 20px;
 }
 dialog::backdrop {
   background: #0a163288;
@@ -364,12 +417,10 @@ article > img {
 article > div {
   padding: 30px;
 }
-article small {
-  margin-top: 0;
-}
+
 article h2 {
-  font-size: 32px;
-  margin: 12px 0;
+  font-size: clamp(24px, 5.8vw, 32px);
+  margin: 0 0 12px;
 }
 .tags {
   display: flex;
@@ -377,12 +428,21 @@ article h2 {
   flex-wrap: wrap;
   margin-top: 20px;
 }
-.tags span {
-  background: color-mix(in srgb, var(--blue) 11%, var(--surface));
-  font-size: 13px;
-  padding: 7px 12px;
-  border-radius: 24px;
+.tags .du-badge {
+  height: auto;
+  min-height: 26px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
+.card .tags .du-badge {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 8%, transparent);
+}
+
 details,
 .paper,
 .degree {
@@ -869,6 +929,7 @@ h1 span {
   width: fit-content;
 }
 .pager {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -883,6 +944,23 @@ h1 span {
   gap: 7px;
   padding: 8px;
   border-radius: 8px;
+}
+.pager .du-progress {
+  position: absolute;
+  inset: -1px 0 auto;
+  width: 100%;
+  height: 3px;
+  border-radius: 0;
+}
+.pager button.forward {
+  padding-inline: 14px;
+  background: var(--brand);
+  color: white;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.pager button.forward:hover {
+  background: #1438c4;
 }
 .pager span {
   color: var(--muted);
@@ -1084,35 +1162,43 @@ html[lang="pt-BR"] .hero .intro .role {
 }
 .metrics {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  margin: 0;
-  padding: 28px 0;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 clamp(32px, 3vw, 50px);
+  padding: 26px 0;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--blue) 6%, var(--surface)),
+    color-mix(in srgb, var(--violet) 5%, var(--surface))
+  );
+  border: 1px solid color-mix(in srgb, var(--blue) 12%, var(--line));
 }
-.metrics div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: end;
-  gap: 7px;
-  padding-inline: clamp(16px, 2.5vw, 40px);
+.metrics .du-stat {
+  grid-template-rows: auto 1fr;
+  padding: 0 clamp(14px, 2vw, 32px);
+  gap: 8px;
+  border: 0;
 }
-.metrics div:first-child {
-  padding-left: 0;
-}
-.metrics div:last-child {
-  padding-right: 0;
-}
-.metrics div + div {
-  border-left: 1px solid var(--line);
+.metrics .du-stat + .du-stat {
+  border-left: 1px solid color-mix(in srgb, var(--blue) 16%, var(--line));
 }
 .metrics dd {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  grid-row: 1;
   margin: 0;
-  font: 800 clamp(34px, 3.3vw, 52px)/1.1 var(--display);
-  letter-spacing: -0.06em;
+  font: 800 clamp(32px, 3.1vw, 48px)/1.1 var(--display);
+  color: var(--ink);
+  letter-spacing: -0.055em;
+}
+.metrics svg {
   color: var(--blue);
+  flex-shrink: 0;
 }
 .metrics dt {
-  line-height: 1.4;
+  white-space: normal;
+  line-height: 1.45;
   font-size: 14px;
   color: var(--muted);
   font-weight: 500;
@@ -1150,8 +1236,8 @@ html[lang="pt-BR"] .hero .intro .role {
   max-width: 52ch;
 }
 .cards {
-  align-items: start;
-  row-gap: 36px;
+  align-items: stretch;
+  row-gap: 24px;
 }
 @media (min-width: 801px) {
   .cards {
@@ -1191,22 +1277,25 @@ html[lang="pt-BR"] .hero .intro .role {
     gap: 22px 0;
     padding: 24px 0;
   }
-  .metrics div:nth-child(odd) {
+  .metrics .du-stat:nth-child(odd) {
     border: 0;
-    padding-left: 0;
   }
-  .metrics div:nth-child(even) {
-    padding-right: 0;
+  .metrics .du-stat {
+    padding-inline: clamp(12px, 3.6vw, 26px);
   }
+  .metrics dd {
+    font-size: clamp(26px, 6vw, 36px);
+  }
+  .metrics svg {
+    width: 19px;
+  }
+
   .metrics dt {
     font-size: 13px;
     min-height: 0;
     text-wrap: balance;
   }
-  .metrics div {
-    justify-content: end;
-    padding-inline: 18px;
-  }
+
   .location-copy {
     font-size: 13px;
     gap: 4px;
@@ -1241,6 +1330,9 @@ html[lang="pt-BR"] .hero .intro .role {
   }
   .hero .cta .button.cv {
     padding: 12px 10px;
+  }
+  .metrics svg {
+    display: none;
   }
   .metrics dt {
     font-size: 12px;
@@ -1312,7 +1404,9 @@ footer[id] {
 }
 .result {
   margin-top: 16px;
-  padding-left: 14px;
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--blue) 6%, var(--surface));
+  border-radius: 0 12px 12px 0;
   border-left: 3px solid var(--blue);
 }
 .result strong {

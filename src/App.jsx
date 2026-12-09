@@ -2,6 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import Timeline from "./Timeline";
 import {
   CodeXml,
+  BriefcaseBusiness,
+  ScanFace,
+  Activity,
+  Timer,
   ArrowUpRight,
   ArrowDown,
   ArrowUp,
@@ -23,6 +27,7 @@ import {
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/manrope/index.css";
+import "./components.css";
 import "./style.css";
 import data from "../data/content.json";
 import pt from "../data/pt.json";
@@ -78,31 +83,48 @@ function Socials() {
 function Metrics({ t }) {
   const metrics = [
     [
+      BriefcaseBusiness,
       "10+",
       t("Years in software engineering", "Anos em engenharia de software"),
     ],
     [
+      ScanFace,
       t("5M+", "5 mi+"),
       t("Biometric requests per month", "Requisições de biometria por mês"),
     ],
     [
+      Activity,
       t("99.9%", "99,9%"),
       t("Biometric platform uptime", "Disponibilidade da plataforma"),
     ],
-    ["73%", t("Lower API latency", "Redução da latência da API")],
+    [Timer, "73%", t("Lower API latency", "Redução da latência da API")],
   ];
   return (
     <dl
-      className="metrics"
+      className="metrics du-stats"
       aria-label={t("Career in numbers", "Carreira em números")}
     >
-      {metrics.map(([n, label]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{n}</dd>
+      {metrics.map(([Icon, n, label]) => (
+        <div className="du-stat" key={label}>
+          <dt className="du-stat-title">{label}</dt>
+          <dd className="du-stat-value">
+            <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
+            {n}
+          </dd>
         </div>
       ))}
     </dl>
+  );
+}
+function TechBadges({ tags }) {
+  return (
+    <span className="tags">
+      {tags.map((tag) => (
+        <span className="du-badge du-badge-soft du-badge-primary" key={tag}>
+          {tag}
+        </span>
+      ))}
+    </span>
   );
 }
 function Work({ t }) {
@@ -151,7 +173,7 @@ function Work({ t }) {
       <div className="cards">
         {list.map((p, i) => (
           <button
-            className="card"
+            className="card du-card"
             aria-haspopup="dialog"
             key={p.image}
             onClick={() => {
@@ -172,9 +194,12 @@ function Work({ t }) {
                 <ArrowUpRight size={21} />
               </span>
             </span>
-            <small>{p.category}</small>
-            <strong>{p.title}</strong>
-            <span className="project-summary">{p.summary}</span>
+            <span className="du-card-body">
+              <small>{p.category}</small>
+              <strong>{p.title}</strong>
+              <span className="project-summary">{p.summary}</span>
+              <TechBadges tags={p.tags.slice(0, 3)} />
+            </span>
           </button>
         ))}
       </div>
@@ -205,13 +230,16 @@ function Work({ t }) {
       >
         {item && (
           <>
-            <button
-              className="close round"
-              aria-label={t("Close", "Fechar")}
-              onClick={() => dialog.current.close()}
-            >
-              <X />
-            </button>
+            <div className="project-heading">
+              <small>{item.org}</small>
+              <button
+                className="close round"
+                aria-label={t("Close", "Fechar")}
+                onClick={() => dialog.current.close()}
+              >
+                <X />
+              </button>
+            </div>
             <article
               ref={projectBody}
               tabIndex={0}
@@ -219,7 +247,6 @@ function Work({ t }) {
             >
               <img src={item.image} alt="" />
               <div>
-                <small>{item.org}</small>
                 <h2 aria-live="polite" id="project-title">
                   {item.title}
                 </h2>
@@ -229,11 +256,7 @@ function Work({ t }) {
                     <strong>{t("Result", "Resultado")}</strong> {item.outcome}
                   </p>
                 )}
-                <div className="tags">
-                  {item.tags.map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
-                </div>
+                <TechBadges tags={item.tags} />
                 <a
                   className="more"
                   href={item.link}
@@ -245,6 +268,12 @@ function Work({ t }) {
               </div>
             </article>
             <div className="pager">
+              <progress
+                aria-hidden="true"
+                className="du-progress du-progress-primary"
+                value={active + 1}
+                max={list.length}
+              />
               <button onClick={() => step(-1)}>
                 <ArrowLeft size={17} />
                 {t("Previous", "Anterior")}
@@ -252,7 +281,7 @@ function Work({ t }) {
               <span>
                 {active + 1} / {list.length}
               </span>
-              <button onClick={() => step(1)}>
+              <button className="forward" onClick={() => step(1)}>
                 {t("Next", "Próximo")}
                 <ArrowRight size={17} />
               </button>

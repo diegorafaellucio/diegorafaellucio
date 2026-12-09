@@ -109,13 +109,22 @@
   grid-column: 4;
   grid-row: 1;
   justify-self: center;
-  margin-top: 4px;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 50%;
   color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 8%, transparent);
+}
+
+.career-timeline summary:is(:hover, :focus-visible) svg,
+.career-timeline details[open] summary svg {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, var(--page));
 }
 
 .career-timeline details[open] summary svg {
   transform: rotate(180deg);
-  color: var(--blue);
 }
 
 .career-timeline .is-current summary {
@@ -147,7 +156,7 @@
 .career-timeline .career-body {
   padding: 0 36px 24px calc(var(--rail) + var(--gutter));
   font-size: 15px;
-  max-width: 1080px;
+  max-width: 1040px;
 }
 
 .career-timeline .is-current .career-body {
@@ -174,12 +183,24 @@
 }
 
 .career-timeline .career-stack {
-  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
 }
 
 .career-timeline .career-stack strong {
   color: var(--ink);
-  margin-right: 8px;
+  flex-basis: 100%;
+  margin-bottom: 3px;
+}
+
+.career-timeline .du-badge {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 @media (max-width: 800px) {
@@ -213,6 +234,9 @@
     padding-right: 6px;
     font-size: 14px;
   }
+  .career-timeline summary svg {
+    margin-top: -3px;
+  }
 }
 
 .career-skills {
@@ -231,17 +255,15 @@
     align-self: center;
     padding: 0 12px;
   }
-  .career-skills span {
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 550;
+  .career-timeline .career-skills .du-badge {
     color: var(--muted);
-    background: color-mix(in srgb, var(--blue) 6%, var(--page));
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    background: color-mix(in srgb, var(--muted) 8%, var(--page));
   }
-  .is-current .career-skills span {
+  .is-current .career-skills .du-badge {
     background: var(--surface);
     color: var(--blue);
+  }
+  .career-timeline details[open] .career-skills {
+    visibility: hidden;
   }
 }

@@ -1,6 +1,12 @@
 import { ChevronDown } from "lucide-react";
 import "./timeline.css";
 
+function SkillBadge({ name }) {
+  return (
+    <span className="du-badge du-badge-soft du-badge-primary">{name}</span>
+  );
+}
+
 export default function Timeline({ experience, t }) {
   return (
     <ol
@@ -16,8 +22,7 @@ export default function Timeline({ experience, t }) {
         const skills = tech
           ?.split(/[,()]/)
           .map((name) => name.trim())
-          .filter(Boolean)
-          .slice(0, 2);
+          .filter(Boolean);
         const current = /(?:present|atual)$/i.test(period);
         return (
           <li key={index} className={current ? "is-current" : undefined}>
@@ -29,10 +34,10 @@ export default function Timeline({ experience, t }) {
                   <strong>{employer}</strong>
                   <span>{role}</span>
                 </span>
-                {skills && (
-                  <span className="career-skills">
-                    {skills.map((name) => (
-                      <span key={name}>{name}</span>
+                {skills?.length > 0 && (
+                  <span className="career-skills" aria-hidden="true">
+                    {skills.slice(0, 2).map((name) => (
+                      <SkillBadge key={name} name={name} />
                     ))}
                   </span>
                 )}
@@ -45,9 +50,12 @@ export default function Timeline({ experience, t }) {
                     <li key={text}>{text}</li>
                   ))}
                 </ul>
-                {tech && (
+                {skills?.length > 0 && (
                   <p className="career-stack">
-                    <strong>{t("Technologies", "Tecnologias")}</strong> {tech}
+                    <strong>{t("Technologies", "Tecnologias")}</strong>
+                    {skills.map((name) => (
+                      <SkillBadge key={name} name={name} />
+                    ))}
                   </p>
                 )}
               </div>

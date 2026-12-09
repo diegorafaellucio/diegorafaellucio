@@ -1,0 +1,21 @@
+/* Generate only component styles. Keep the portfolio reset, fonts and themes. */
+@import "tailwindcss/utilities" layer(utilities) source(none);
+@source "./App.jsx";
+@source "./Timeline.jsx";
+@plugin "daisyui" {
+  themes: false;
+  prefix: du-;
+  include: badge, card, stat, progress;
+}
+
+html {
+  --color-base-100: var(--surface);
+  --color-base-200: var(--line);
+  --color-base-content: var(--ink);
+  --color-primary: var(--blue);
+  --color-primary-content: var(--page);
+  --radius-box: 18px;
+  --radius-selector: 7px;
+  --border: 1px;
+  --noise: 0;
+}
