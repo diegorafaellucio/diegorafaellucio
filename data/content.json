@@ -54,7 +54,7 @@
       {
         "period": "Jan 2024 – Present",
         "role": "Sr ML Engineer / Backend Dev",
-        "title": "Tokenology (Miami, USA)",
+        "title": "Tokenology Labs (Miami, USA)",
         "bullets": [
           "Led facial recognition and liveness detection systems (Vision Transformers, attention models).",
           "Implemented fraud detection in liveness detection (deepfake detection and presentation attacks).",
@@ -65,9 +65,9 @@
         "tech": "Python (PyTorch, ONNX, FastAPI), Java (Spring Boot), Docker, AWS, Redis"
       },
       {
-        "period": "Jan 2023 – Dec 2023",
+        "period": "Jan 2023 – Jan 2024",
         "role": "ML Consultant",
-        "title": "Tokenology (Miami, USA)",
+        "title": "Tokenology Labs (Miami, USA)",
         "bullets": [
           "Developed facial recognition models (ArcFace/CosFace) for challenging scenarios.",
           "Implemented liveness detection with deep learning for motion and facial expression.",
@@ -78,59 +78,22 @@
         "tech": "Python (PyTorch, TensorRT, FastAPI), Java (Spring Boot), Docker, AWS"
       },
       {
-        "period": "Jan 2024 – Aug 2025",
-        "role": "Sr AI Consultant",
-        "title": "Ecotrace (Vinhedo, Brazil)",
+        "period": "Apr 2021 – Dec 2023",
+        "role": "Senior Artificial Intelligence Engineer",
+        "title": "Ecotrace Solutions (Vinhedo, Brazil)",
         "bullets": [
-          "Leading expansion and optimization projects of the computer vision system for new industrial units.",
-          "Acting as technical mentor for the ML/CV team, sharing knowledge and best practices.",
-          "Developing new features and optimizations for the carcass classification system.",
-          "Designed graph database solutions for product traceability relationships and advanced analytics."
-        ],
-        "tech": "Python (PyTorch, OpenCV, Django), Docker, Kubernetes, AWS, Neo4j"
-      },
-      {
-        "period": "Nov 2023 – Dec 2023",
-        "role": "Sr AI Engineer",
-        "title": "Ecotrace (Vinhedo, Brazil)",
-        "bullets": [
+          "Developed CV system for automatic bovine carcass classification, +25% processing efficiency.",
           "Led expansion of the computer vision system to multiple industrial units.",
           "Improved inference pipeline, reducing processing time by 35%.",
-          "Developed new modules for product quality analysis and traceability.",
+          "Built REST API with Django integrating the CV system with the ERP.",
           "Coordinated ML/CV team, establishing development processes and methodologies.",
           "Architected hybrid data solutions using caching + graph databases for traceability networks (50% faster queries)."
         ],
-        "tech": "Python (PyTorch, OpenCV, Django), Docker, Kubernetes, AWS, CUDA, Neo4j"
+        "tech": "Python (PyTorch, OpenCV, FastAPI, Django), Docker, Kubernetes, AWS, CUDA, TensorRT, Redis, Neo4j"
       },
       {
-        "period": "Nov 2022 – Oct 2023",
-        "role": "Computer Vision Consultant",
-        "title": "Ecotrace (Vinhedo, Brazil)",
-        "bullets": [
-          "Developed CV system for automatic bovine carcass classification, +25% processing efficiency.",
-          "Implemented segmentation and quality analysis using scikit-image and PIL.",
-          "Built REST API with Django integrating the CV system with the ERP.",
-          "Optimized real-time inference using CUDA and TensorRT.",
-          "Deployed caching for models/results, reducing DB load by 60% and improving API response times."
-        ],
-        "tech": "Python (PyTorch, OpenCV, Django, scikit-image, PIL), Docker, Kubernetes, AWS, CUDA, TensorRT, Redis, Neo4j"
-      },
-      {
-        "period": "Jan 2023 – Oct 2023",
-        "role": "ML Consultant",
-        "title": "Hypeone (Curitiba, Brazil)",
-        "bullets": [
-          "Mentored ML and development teams as technical consultant.",
-          "Optimized microservices architecture with Spring Boot and Spring Cloud.",
-          "Improved financial transaction processing services using Java/Spring.",
-          "Developed new web features using Angular and TypeScript.",
-          "Designed backend solutions with caching + graph DBs for fraud detection patterns, +45% processing speed."
-        ],
-        "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, AWS, Redis, Neo4j"
-      },
-      {
-        "period": "May 2021 – Dec 2022",
-        "role": "Sr Software Engineer",
+        "period": "Mar 2020 – Apr 2021",
+        "role": "Senior Machine Learning Engineer / Senior Software Engineer",
         "title": "Hypeone (Curitiba, Brazil)",
         "bullets": [
           "Developed a complete financial system using Java (Spring Boot), including transaction processing and risk analysis modules.",
@@ -138,9 +101,10 @@
           "Created ML models using scikit-learn and PyCaret for financial process automation.",
           "Developed modern and responsive web interfaces using Angular and TypeScript.",
           "Integrated systems using Apache Kafka for asynchronous and real-time processing.",
-          "Architected distributed caching/session management, reducing database queries by 70% during peak transaction periods."
+          "Architected distributed caching/session management, reducing database queries by 70% during peak transaction periods.",
+          "Designed backend solutions with caching + graph DBs for fraud detection patterns, +45% processing speed."
         ],
-        "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, Docker, Redis, Neo4j"
+        "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, Docker, AWS, Redis, Neo4j"
       },
       {
         "period": "Oct 2016 – May 2022",
@@ -153,6 +117,20 @@
           "Collaborated on international biometric research projects."
         ],
         "tech": "Python (PyTorch, TensorFlow, OpenCV), Docker, CUDA"
+      },
+      {
+        "period": "Oct 2016 – Dec 2020",
+        "role": "Sr Software Engineer",
+        "title": "Unicesumar (Maringá, Brazil)",
+        "bullets": [
+          "Built facial recognition system for online exam monitoring, reducing academic fraud.",
+          "Developed predictive models for student dropout risk, reducing dropout rates by 87%.",
+          "Created dashboards with Plotly and Streamlit for academic metrics.",
+          "Developed Django REST API integrating facial recognition with the LMS.",
+          "Modeled student behavioral patterns with graph databases to improve early intervention.",
+          "Deployed caching for student session data to reduce DB load and improve responsiveness."
+        ],
+        "tech": "Python (PyTorch, scikit-learn, Django, OpenCV, Pandas, Plotly, Streamlit), Docker, AWS, Redis, Neo4j"
       },
       {
         "period": "Oct 2018 – May 2021",
@@ -168,20 +146,6 @@
           "Deployed caching/session management, improving responsiveness for concurrent users by 55%."
         ],
         "tech": "Java (Spring Boot, JSF, Hibernate), Python (TensorFlow, OpenCV), Docker, Kubernetes, Apache Kafka, Neo4j, Redis"
-      },
-      {
-        "period": "Oct 2016 – Dec 2020",
-        "role": "Sr Software Engineer",
-        "title": "Unicesumar (Maringá, Brazil)",
-        "bullets": [
-          "Built facial recognition system for online exam monitoring, reducing academic fraud.",
-          "Developed predictive models for student dropout risk, reducing dropout rates by 87%.",
-          "Created dashboards with Plotly and Streamlit for academic metrics.",
-          "Developed Django REST API integrating facial recognition with the LMS.",
-          "Modeled student behavioral patterns with graph databases to improve early intervention.",
-          "Deployed caching for student session data to reduce DB load and improve responsiveness."
-        ],
-        "tech": "Python (PyTorch, scikit-learn, Django, OpenCV, Pandas, Plotly, Streamlit), Docker, AWS, Redis, Neo4j"
       },
       {
         "period": "Feb 2014 – Aug 2016",
@@ -218,9 +182,9 @@
         "tech": "Adobe Flex, Java, JSP, JSF, JSTL, MySQL"
       },
       {
-        "period": "Mar 2012 – Dec 2013",
+        "period": "Mar 2012 – Jul 2013",
         "role": "Junior Developer",
-        "title": "Visãonet Telecom (Goioerê, Brazil)",
+        "title": "Visionet Telecom (Goioerê, Brazil)",
         "bullets": [
           "Developed new features for internal web systems in Java and PHP.",
           "Maintained e-commerce sites on the MAGENTO framework.",
@@ -231,7 +195,7 @@
       {
         "period": "Apr 2011 – Mar 2012",
         "role": "Systems Support Analyst",
-        "title": "Visãonet Telecom (Goioerê, Brazil)",
+        "title": "Visionet Telecom (Goioerê, Brazil)",
         "bullets": [
           "Implemented commercial automation systems to streamline operations.",
           "Developed new software features in response to client requests.",
@@ -242,7 +206,7 @@
       {
         "period": "Jul 2008 – Apr 2010",
         "role": "Call Center Operator",
-        "title": "Visãonet Telecom (Goioerê, Brazil)",
+        "title": "Visionet Telecom (Goioerê, Brazil)",
         "bullets": [
           "Provided telephone support to resolve internet access issues.",
           "Contributed to fixing bugs and improving company products.",

@@ -3,7 +3,7 @@
     {
       "period": "jan 2024 – atual",
       "role": "Engenheiro sênior de machine learning e desenvolvedor backend",
-      "title": "Tokenology (Miami, EUA)",
+      "title": "Tokenology Labs (Miami, EUA)",
       "bullets": [
         "Liderei o desenvolvimento de sistemas de reconhecimento facial e prova de vida com Vision Transformers e modelos de atenção.",
         "Implementei a detecção de fraudes na prova de vida, incluindo deepfakes e ataques de apresentação.",
@@ -14,9 +14,9 @@
       "tech": "Python (PyTorch, ONNX, FastAPI), Java (Spring Boot), Docker, AWS, Redis"
     },
     {
-      "period": "jan 2023 – dez 2023",
+      "period": "jan 2023 – jan 2024",
       "role": "Consultor de machine learning",
-      "title": "Tokenology (Miami, EUA)",
+      "title": "Tokenology Labs (Miami, EUA)",
       "bullets": [
         "Desenvolvi modelos de reconhecimento facial com ArcFace e CosFace para cenários desafiadores.",
         "Implementei a prova de vida com redes neurais profundas para analisar movimentos e expressões faciais.",
@@ -27,59 +27,22 @@
       "tech": "Python (PyTorch, TensorRT, FastAPI), Java (Spring Boot), Docker, AWS"
     },
     {
-      "period": "jan 2024 – ago 2025",
-      "role": "Consultor sênior de inteligência artificial",
-      "title": "Ecotrace (Vinhedo, Brasil)",
-      "bullets": [
-        "Liderei projetos de expansão e otimização do sistema de visão computacional para novas unidades industriais.",
-        "Orientei a equipe de machine learning e visão computacional, compartilhando conhecimentos técnicos e boas práticas.",
-        "Desenvolvi novas funcionalidades e otimizei o sistema de classificação de carcaças.",
-        "Projetei soluções com bancos de dados de grafos para rastrear produtos e analisar as relações entre eles."
-      ],
-      "tech": "Python (PyTorch, OpenCV, Django), Docker, Kubernetes, AWS, Neo4j"
-    },
-    {
-      "period": "nov 2023 – dez 2023",
+      "period": "abr 2021 – dez 2023",
       "role": "Engenheiro sênior de inteligência artificial",
-      "title": "Ecotrace (Vinhedo, Brasil)",
+      "title": "Ecotrace Solutions (Vinhedo, Brasil)",
       "bullets": [
+        "Desenvolvi um sistema de visão computacional para classificar carcaças bovinas automaticamente, com ganho de 25% na eficiência do processamento.",
         "Liderei a expansão do sistema de visão computacional para várias unidades industriais.",
         "Otimizei o fluxo de inferência e reduzi em 35% o tempo de processamento.",
-        "Desenvolvi novos módulos de análise de qualidade e rastreabilidade de produtos.",
+        "Criei uma API REST em Django para integrar o sistema de visão computacional ao ERP.",
         "Coordenei a equipe de machine learning e visão computacional e defini processos e métodos de desenvolvimento.",
         "Combinei cache e bancos de dados de grafos em redes de rastreabilidade, tornando as consultas 50% mais rápidas."
       ],
-      "tech": "Python (PyTorch, OpenCV, Django), Docker, Kubernetes, AWS, CUDA, Neo4j"
+      "tech": "Python (PyTorch, OpenCV, FastAPI, Django), Docker, Kubernetes, AWS, CUDA, TensorRT, Redis, Neo4j"
     },
     {
-      "period": "nov 2022 – out 2023",
-      "role": "Consultor de visão computacional",
-      "title": "Ecotrace (Vinhedo, Brasil)",
-      "bullets": [
-        "Desenvolvi um sistema de visão computacional para classificar carcaças bovinas automaticamente, com ganho de 25% na eficiência do processamento.",
-        "Implementei a segmentação de imagens e a análise de qualidade com scikit-image e PIL.",
-        "Criei uma API REST em Django para integrar o sistema de visão computacional ao ERP.",
-        "Otimizei a inferência em tempo real com CUDA e TensorRT.",
-        "Implantei um cache de modelos e resultados que reduziu em 60% a carga no banco de dados e acelerou as respostas das APIs."
-      ],
-      "tech": "Python (PyTorch, OpenCV, Django, scikit-image, PIL), Docker, Kubernetes, AWS, CUDA, TensorRT, Redis, Neo4j"
-    },
-    {
-      "period": "jan 2023 – out 2023",
-      "role": "Consultor de machine learning",
-      "title": "Hypeone (Curitiba, Brasil)",
-      "bullets": [
-        "Atuei como consultor técnico e mentor das equipes de machine learning e desenvolvimento.",
-        "Otimizei a arquitetura de microsserviços com Spring Boot e Spring Cloud.",
-        "Aprimorei os serviços de processamento de transações financeiras com Java e Spring.",
-        "Desenvolvi novas funcionalidades para a web com Angular e TypeScript.",
-        "Projetei soluções de backend com cache e bancos de dados de grafos para detectar padrões de fraude, aumentando a velocidade de processamento em 45%."
-      ],
-      "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, AWS, Redis, Neo4j"
-    },
-    {
-      "period": "mai 2021 – dez 2022",
-      "role": "Engenheiro de software sênior",
+      "period": "mar 2020 – abr 2021",
+      "role": "Engenheiro sênior de machine learning e de software",
       "title": "Hypeone (Curitiba, Brasil)",
       "bullets": [
         "Desenvolvi um sistema financeiro completo em Java com Spring Boot, incluindo módulos de processamento de transações e análise de risco.",
@@ -87,9 +50,10 @@
         "Criei modelos de machine learning com scikit-learn e PyCaret para automatizar processos financeiros.",
         "Desenvolvi interfaces web responsivas com Angular e TypeScript.",
         "Integrei sistemas com Apache Kafka para processamento assíncrono e em tempo real.",
-        "Projetei uma solução distribuída de cache e gerenciamento de sessões que reduziu em 70% as consultas ao banco nos períodos de pico de transações."
+        "Projetei uma solução distribuída de cache e gerenciamento de sessões que reduziu em 70% as consultas ao banco nos períodos de pico de transações.",
+        "Projetei soluções de backend com cache e bancos de dados de grafos para detectar padrões de fraude, aumentando a velocidade de processamento em 45%."
       ],
-      "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, Docker, Redis, Neo4j"
+      "tech": "Java (Spring Boot, Spring Cloud), Python (scikit-learn, FastAPI), Angular, Kafka, Docker, AWS, Redis, Neo4j"
     },
     {
       "period": "out 2016 – mai 2022",
@@ -102,6 +66,20 @@
         "Colaborei em projetos internacionais de pesquisa em biometria."
       ],
       "tech": "Python (PyTorch, TensorFlow, OpenCV), Docker, CUDA"
+    },
+    {
+      "period": "out 2016 – dez 2020",
+      "role": "Engenheiro de software sênior",
+      "title": "Unicesumar (Maringá, Brasil)",
+      "bullets": [
+        "Criei um sistema de reconhecimento facial para monitorar provas on-line e reduzir fraudes acadêmicas.",
+        "Desenvolvi modelos preditivos para identificar alunos em risco de evasão, reduzindo a taxa de evasão em 87%.",
+        "Criei painéis de indicadores acadêmicos com Plotly e Streamlit.",
+        "Desenvolvi uma API REST em Django para integrar o reconhecimento facial ao ambiente virtual de aprendizagem (LMS).",
+        "Modelei padrões de comportamento dos alunos em bancos de dados de grafos para melhorar as intervenções preventivas.",
+        "Implantei um cache de dados de sessão dos alunos para reduzir a carga no banco de dados e acelerar as respostas do sistema."
+      ],
+      "tech": "Python (PyTorch, scikit-learn, Django, OpenCV, Pandas, Plotly, Streamlit), Docker, AWS, Redis, Neo4j"
     },
     {
       "period": "out 2018 – mai 2021",
@@ -117,20 +95,6 @@
         "Implantei cache e gerenciamento de sessões, melhorando em 55% a capacidade de resposta do sistema durante acessos simultâneos."
       ],
       "tech": "Java (Spring Boot, JSF, Hibernate), Python (TensorFlow, OpenCV), Docker, Kubernetes, Apache Kafka, Neo4j, Redis"
-    },
-    {
-      "period": "out 2016 – dez 2020",
-      "role": "Engenheiro de software sênior",
-      "title": "Unicesumar (Maringá, Brasil)",
-      "bullets": [
-        "Criei um sistema de reconhecimento facial para monitorar provas on-line e reduzir fraudes acadêmicas.",
-        "Desenvolvi modelos preditivos para identificar alunos em risco de evasão, reduzindo a taxa de evasão em 87%.",
-        "Criei painéis de indicadores acadêmicos com Plotly e Streamlit.",
-        "Desenvolvi uma API REST em Django para integrar o reconhecimento facial ao ambiente virtual de aprendizagem (LMS).",
-        "Modelei padrões de comportamento dos alunos em bancos de dados de grafos para melhorar as intervenções preventivas.",
-        "Implantei um cache de dados de sessão dos alunos para reduzir a carga no banco de dados e acelerar as respostas do sistema."
-      ],
-      "tech": "Python (PyTorch, scikit-learn, Django, OpenCV, Pandas, Plotly, Streamlit), Docker, AWS, Redis, Neo4j"
     },
     {
       "period": "fev 2014 – ago 2016",
@@ -167,9 +131,9 @@
       "tech": "Adobe Flex, Java, JSP, JSF, JSTL, MySQL"
     },
     {
-      "period": "mar 2012 – dez 2013",
+      "period": "mar 2012 – jul 2013",
       "role": "Desenvolvedor júnior",
-      "title": "Visãonet Telecom (Goioerê, Brasil)",
+      "title": "Visionet Telecom (Goioerê, Brasil)",
       "bullets": [
         "Desenvolvi novas funcionalidades para sistemas web internos em Java e PHP.",
         "Fiz a manutenção de lojas virtuais na plataforma Magento.",
@@ -180,7 +144,7 @@
     {
       "period": "abr 2011 – mar 2012",
       "role": "Analista de suporte a sistemas",
-      "title": "Visãonet Telecom (Goioerê, Brasil)",
+      "title": "Visionet Telecom (Goioerê, Brasil)",
       "bullets": [
         "Implantei sistemas de automação comercial para agilizar as operações.",
         "Desenvolvi funcionalidades de software a pedido dos clientes.",
@@ -191,7 +155,7 @@
     {
       "period": "jul 2008 – abr 2010",
       "role": "Operador de teleatendimento",
-      "title": "Visãonet Telecom (Goioerê, Brasil)",
+      "title": "Visionet Telecom (Goioerê, Brasil)",
       "bullets": [
         "Prestei suporte por telefone para resolver problemas de acesso à internet.",
         "Ajudei a corrigir falhas e aprimorar os produtos da empresa.",

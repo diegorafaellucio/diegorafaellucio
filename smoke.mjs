@@ -1,4 +1,6 @@
 import { chromium } from "playwright";
+import data from "./data/content.json" with { type: "json" };
+import pt from "./data/pt.json" with { type: "json" };
 import { preview } from "vite";
 import assert from "node:assert/strict";
 const server =
@@ -74,7 +76,18 @@ try {
       await page.keyboard.press("Escape");
     }
     await page.locator("#experience > button").click();
-    assert.equal(await page.locator("details").count(), 17);
+    const expected = locale === "pt-BR" ? data.sections : pt;
+    assert.equal(expected.experience.length, 14);
+    assert.deepEqual(
+      await page.locator("#experience .period").allTextContents(),
+      [...expected.experience, ...expected.education].map(
+        (entry) => entry.period,
+      ),
+    );
+    assert.equal(
+      await page.locator(".location img").evaluate((img) => img.naturalWidth),
+      400,
+    );
     await page.locator("summary").first().click();
     await page.waitForSelector("details[open] li");
     await page.locator("input").fill("iris");
