@@ -26,7 +26,9 @@ try {
     );
     assert.equal(await page.locator("html").getAttribute("lang"), language);
     assert.equal(await page.locator("h1").count(), 1);
-    assert.equal(await page.locator(".card").count(), 5);
+    assert.equal(await page.locator(".card").count(), 8);
+    assert.equal(await page.locator(".code-samples a").count(), 2);
+    assert.match(await page.locator(".card").nth(1).innerText(), /35%/);
     assert.deepEqual(
       await page.locator(".metrics dd").allTextContents(),
       language === "en"
@@ -212,10 +214,35 @@ try {
       await page.locator('nav a[href="#work"]').click();
     }
     await page.locator("#work").evaluate((el) => el.scrollIntoView());
+    // Offscreen images are lazy-loaded. Bring each into view before decoding.
+    for (const img of await page.locator(".card img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate((el) => el.decode(), undefined, { timeout: 6500 });
+    }
     await page
-      .locator(".card img")
-      .evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
+      .locator("#work")
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     await page.screenshot({ path: ".test-projects-" + width + ".png" });
+    const groups = page.locator(".work-filters button");
+    for (const index of [1, 2, 3, 4, 0]) {
+      await groups.nth(index).click();
+      assert.equal(
+        await groups.nth(index).getAttribute("aria-pressed"),
+        "true",
+      );
+      assert.equal(await page.locator(".card").count(), index ? 2 : 8);
+      if (index === 3) {
+        await page.locator(".card").last().click();
+        assert.match(
+          await page.locator("dialog .more").getAttribute("href"),
+          /github.com\/diegorafaellucio\/ai_agent_log_analyzer$/,
+        );
+        await page.locator(".pager button").last().click();
+        assert.match(await page.locator("#project-title").innerText(), /ERP/);
+        assert.ok(await page.locator("dialog .result").isVisible());
+        await page.keyboard.press("Escape");
+      }
+    }
     for (const card of await page.locator(".card").all()) {
       await card.click();
       await page.waitForSelector("dialog[open] h2");

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Timeline from "./Timeline";
 import {
+  CodeXml,
   ArrowUpRight,
   ArrowDown,
   ArrowUp,
@@ -150,7 +151,17 @@ function Metrics({ t }) {
 function Work({ t }) {
   const [active, select] = useState(null);
   const dialog = useRef(null);
-  const list = projects(t);
+  const [group, setGroup] = useState("all");
+  const filters = [
+    ["all", t("All", "Todos")],
+    ["vision", t("Computer vision", "Visão computacional")],
+    ["gen", t("Generative AI", "IA generativa")],
+    ["systems", t("Software & data", "Software e dados")],
+    ["research", t("Research", "Pesquisa")],
+  ];
+  const all = projects(t);
+  const list = all.filter((p) => group === "all" || p.group === group);
+  const sample = all.find((p) => p.link.startsWith("https://github.com/"));
   const item = list[active];
   function step(delta) {
     select((i) => (i + delta + list.length) % list.length);
@@ -159,10 +170,31 @@ function Work({ t }) {
   return (
     <section id="work">
       <h2>{t("Selected work", "Projetos em destaque")}</h2>
+      <div
+        className="work-filters"
+        role="group"
+        aria-label={t("Filter projects", "Filtrar projetos")}
+      >
+        {filters.map(([key, label]) => (
+          <button
+            key={key}
+            aria-pressed={key === group}
+            onClick={() => setGroup(key)}
+          >
+            {label}{" "}
+            <span>
+              {key === "all"
+                ? all.length
+                : all.filter((p) => p.group === key).length}
+            </span>
+          </button>
+        ))}
+      </div>
       <div className="cards">
         {list.map((p, i) => (
           <button
             className="card"
+            aria-haspopup="dialog"
             key={p.image}
             onClick={() => {
               select(i);
@@ -184,9 +216,22 @@ function Work({ t }) {
             </span>
             <small>{p.category}</small>
             <strong>{p.title}</strong>
-            {p.summary && <span className="project-summary">{p.summary}</span>}
+            <span className="project-summary">{p.summary}</span>
           </button>
         ))}
+      </div>
+      <div className="code-samples">
+        <strong>
+          <CodeXml size={21} />
+          {t("Public code", "Código público")}
+        </strong>
+        <a href={sample.link}>
+          {sample.title} <ArrowUpRight size={16} />
+        </a>
+        <a href="https://github.com/diegorafaellucio/diegorafaellucio">
+          {t("This portfolio in React", "Este portfólio em React")}{" "}
+          <ArrowUpRight size={16} />
+        </a>
       </div>
       <dialog
         ref={dialog}
@@ -197,7 +242,7 @@ function Work({ t }) {
         }}
         onClose={() => select(null)}
         onClick={(e) => {
-          if (e.target === dialog.currentTarget) dialog.current.close();
+          if (e.target === e.currentTarget) dialog.current.close();
         }}
       >
         {item && (
@@ -216,6 +261,11 @@ function Work({ t }) {
                 {item.title}
               </h2>
               <p>{item.body}</p>
+              {item.outcome && (
+                <p className="result">
+                  <strong>{t("Result", "Resultado")}</strong> {item.outcome}
+                </p>
+              )}
               <div className="tags">
                 {item.tags.map((s) => (
                   <span key={s}>{s}</span>

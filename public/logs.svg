@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" fill="none">
+<defs>
+<radialGradient id="bg" cx=".72" cy=".32" r=".83"><stop stop-color="#4435a4"/><stop offset="1" stop-color="#071331"/></radialGradient>
+<linearGradient id="pane" x2=".95" y2="1"><stop stop-color="#18285b"/><stop offset="1" stop-color="#090f26"/></linearGradient>
+<linearGradient id="bar" x2="0" y2="1"><stop stop-color="#76f4ff"/><stop offset="1" stop-color="#3a66fa"/></linearGradient>
+<pattern width="45" height="45" id="grid" patternUnits="userSpaceOnUse"><path d="M0 45V0H45" stroke="#9ebcfe" opacity=".22"/></pattern>
+<g id="row" stroke-width="10" stroke-linecap="round"><path d="M0 0h34" stroke="#7093ca"/><path d="M65 0h57" stroke="currentColor"/><path d="M153 0h105m30 0h44" stroke="#a5bce4"/></g>
+</defs>
+<path fill="url(#bg)" d="M0 0h900v560H0z"/><path fill="url(#grid)" d="M0 0h900v560H0z"/>
+<g transform="rotate(-5 450 280)">
+<rect x="124" y="85" width="557" height="365" rx="26" fill="url(#pane)" stroke="#90a7f7" stroke-width="2"/>
+<path d="M124 148h556" stroke="#5d72ab" stroke-width="2"/>
+<g fill="#778fe7"><circle cx="163" cy="118" r="7"/><circle cx="187" cy="118" r="7"/><circle cx="211" cy="118" r="7"/></g>
+<g color="#6cebf4"><use href="#row" x="165" y="191"/><use href="#row" x="165" y="229" color="#ff967e"/><use href="#row" x="165" y="267"/><use href="#row" x="165" y="305" color="#ffbe60"/><use href="#row" x="165" y="343" color="#ff967e"/><use href="#row" x="165" y="381"/></g>
+</g>
+<g transform="rotate(5 613 342)">
+<rect x="456" y="219" width="316" height="236" rx="24" fill="#141e4a" stroke="#8aa4fa" stroke-width="2"/>
+<path stroke="#354384" stroke-width="2" d="M490 277h248m-248 48h248m-248 48h248m-248 48h248"/>
+<path d="M493 332h26v88h-26zm43 -40h26v128h-26zm43 74h26v54h-26zm43 -110h26v164h-26zm43 45h26v119h-26zm43 38h26v81h-26z" fill="url(#bar)"/>
+<path stroke="#ffae87" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="m504 296 44 33 42-17 46 44 42-89 44 36"/>
+<circle cx="678" cy="267" r="10" fill="#ffc190"/>
+</g></svg>
