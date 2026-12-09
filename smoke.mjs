@@ -15,6 +15,7 @@ try {
     [1440, "en-US"],
     [390, "pt-BR"],
     [768, "en-US"],
+    [810, "pt-BR"],
     [320, "pt-BR"],
     [1024, "pt-BR"],
   ]) {
@@ -22,6 +23,7 @@ try {
       viewport: { width, height: 950 },
       locale,
       reducedMotion: "reduce",
+      colorScheme: "light",
     });
     page.setDefaultTimeout(3500);
     const errors = [];
@@ -60,11 +62,29 @@ try {
       await page.mouse.up();
       assert.ok((await canvas.evaluate((c) => c.toDataURL())) !== frozen);
     }
+    assert.equal(
+      await page.locator("html").getAttribute("data-theme"),
+      "light",
+    );
+    await page.locator(".theme").click();
+    await page.screenshot({ path: ".test-dark-" + width + ".png" });
+    for (const button of await page.locator(".highlights-grid button").all()) {
+      await button.click();
+      assert.equal(await button.getAttribute("aria-expanded"), "true");
+      assert.ok(await page.locator("#highlight-info p").isVisible());
+      await button.click();
+      assert.ok(await page.locator("#highlight-info").isHidden());
+    }
     await page.locator(".lang").click();
     await page.reload();
     assert.equal(
       await page.locator("html").getAttribute("lang"),
       locale === "pt-BR" ? "en" : "pt-BR",
+    );
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
     );
     if (width <= 800) {
       await page.locator(".menu").click();
@@ -73,6 +93,14 @@ try {
     for (const card of await page.locator(".card").all()) {
       await card.click();
       await page.waitForSelector("dialog[open] h2");
+      const initial = await page.locator("#project-title").innerText();
+      await page.locator(".pager button").last().click();
+      assert.notEqual(
+        await page.locator("#project-title").innerText(),
+        initial,
+      );
+      await page.keyboard.press("ArrowLeft");
+      assert.equal(await page.locator("#project-title").innerText(), initial);
       await page.keyboard.press("Escape");
     }
     await page.locator("#experience > button").click();

@@ -17,6 +17,10 @@ import {
   Move,
   MapPin,
   Globe2,
+  Sun,
+  Moon,
+  ArrowRight,
+  ArrowLeft,
 } from "lucide-react";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import "@fontsource-variable/inter/index.css";
@@ -25,6 +29,7 @@ import "./style.css";
 import data from "../data/content.json";
 import pt from "../data/pt.json";
 import portrait from "../img/profile.jpg";
+import Highlights from "./Highlights";
 import Sculpture from "./Sculpture";
 import { projects } from "./projects";
 
@@ -73,14 +78,21 @@ function Socials() {
     </div>
   );
 }
-function Artwork({ t }) {
+function Artwork({ t, dark }) {
   const [paused, set] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   return (
     <div className="art">
-      <div className="field">
-        <Sculpture paused={paused} />
+      <div
+        className="field"
+        role="img"
+        aria-label={t(
+          "An interactive iris made of blue and violet particles",
+          "Íris interativa feita de partículas azuis e violetas",
+        )}
+      >
+        <Sculpture paused={paused} dark={dark} />
       </div>
       <div className="caption">
         <Move size={14} />
@@ -103,12 +115,17 @@ function Artwork({ t }) {
 function Work({ t }) {
   const [active, select] = useState(null);
   const dialog = useRef(null);
-  const item = projects(t)[active];
+  const list = projects(t);
+  const item = list[active];
+  function step(delta) {
+    select((i) => (i + delta + list.length) % list.length);
+    dialog.current.scrollTop = 0;
+  }
   return (
     <section id="work">
       <h2>{t("Selected work", "Projetos em destaque")}</h2>
       <div className="cards">
-        {projects(t).map((p, i) => (
+        {list.map((p, i) => (
           <button
             className="card"
             key={p.image}
@@ -131,6 +148,10 @@ function Work({ t }) {
       <dialog
         ref={dialog}
         aria-labelledby="project-title"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") step(1);
+          if (e.key === "ArrowLeft") step(-1);
+        }}
         onClose={() => select(null)}
         onClick={(e) => {
           if (e.target === dialog.currentTarget) dialog.current.close();
@@ -148,7 +169,9 @@ function Work({ t }) {
             <img src={item.image} alt="" />
             <div>
               <small>{item.org}</small>
-              <h2 id="project-title">{item.title}</h2>
+              <h2 aria-live="polite" id="project-title">
+                {item.title}
+              </h2>
               <p>{item.body}</p>
               <div className="tags">
                 {item.tags.map((s) => (
@@ -163,6 +186,19 @@ function Work({ t }) {
                 {item.label}
                 <ArrowUpRight size={17} />
               </a>
+              <div className="pager">
+                <button onClick={() => step(-1)}>
+                  <ArrowLeft size={17} />
+                  {t("Previous", "Anterior")}
+                </button>
+                <span>
+                  {active + 1} / {list.length}
+                </span>
+                <button onClick={() => step(1)}>
+                  {t("Next", "Próximo")}
+                  <ArrowRight size={17} />
+                </button>
+              </div>
             </div>
           </article>
         )}
@@ -216,6 +252,33 @@ function History({ t, br }) {
       ))}
       <h3>{t("Technical skills", "Competências técnicas")}</h3>
       <div className="skills">
+        <div>
+          <strong>
+            {t("Generative AI & agents", "IA generativa e agentes")}
+          </strong>
+          <p>
+            GPT-4 · Claude · LangChain · LlamaIndex · RAG ·{" "}
+            {t("Vector search", "Busca vetorial")}
+          </p>
+        </div>
+        <div>
+          <strong>{t("Computer vision", "Visão computacional")}</strong>
+          <p>
+            {t(
+              "Biometrics · Facial recognition · Segmentation · OCR",
+              "Biometria · Reconhecimento facial · Segmentação · OCR",
+            )}
+          </p>
+        </div>
+        <div>
+          <strong>MLOps</strong>
+          <p>
+            {t(
+              "Model serving · Monitoring · Inference optimization",
+              "Implantação de modelos · Monitoramento · Otimização de inferência",
+            )}
+          </p>
+        </div>
         {sections.skills.map((s, i) => (
           <div key={s.group}>
             <strong>{br ? pt.skillGroups[i] : s.group}</strong>
@@ -362,6 +425,15 @@ function App() {
   const [br, setBr] = useState(() =>
     (localStorage.getItem("language") || navigator.language).startsWith("pt"),
   );
+  const [dark, setDark] = useState(
+    () => document.documentElement.dataset.theme === "dark",
+  );
+  function switchTheme() {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("portfolio-theme", next);
+    setDark(!dark);
+  }
   const [menu, toggle] = useState(false);
   const t = (en, pt) => (br ? pt : en);
   useEffect(() => {
@@ -390,6 +462,17 @@ function App() {
             ))}
           </nav>
           <div className="actions">
+            <button
+              className="theme"
+              aria-label={
+                dark
+                  ? t("Use light theme", "Usar tema claro")
+                  : t("Use dark theme", "Usar tema escuro")
+              }
+              onClick={switchTheme}
+            >
+              {dark ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
             <button
               className="lang"
               aria-label={t("Mudar para português", "Switch to English")}
@@ -432,14 +515,14 @@ function App() {
             </h1>
             <h3>
               {t(
-                "ML Engineer & AI Researcher",
-                "Engenheiro de ML e pesquisador em IA",
+                "Senior Machine Learning Engineer",
+                "Engenheiro sênior de machine learning",
               )}
             </h3>
             <p>
               {t(
-                "I build computer vision systems and the backend services that run them. PhD in Computer Science, with a focus on biometrics.",
-                "Desenvolvo sistemas de visão computacional e os serviços de backend que os sustentam. Sou doutor em Ciência da Computação, com foco em biometria.",
+                "I have a PhD in Computer Science and over 10 years in software engineering. I build AI agents with LLMs, automate document processing with RAG, and deploy computer vision systems at scale.",
+                "Sou doutor em Ciência da Computação e trabalho há mais de 10 anos com engenharia de software. Crio agentes de IA com LLMs, automatizo a análise de documentos com RAG e levo sistemas de visão computacional à produção.",
               )}
             </p>
             <div className="cta">
@@ -449,8 +532,9 @@ function App() {
               <Socials />
             </div>
           </div>
-          <Artwork t={t} />
+          <Artwork t={t} dark={dark} />
         </div>
+        <Highlights t={t} />
         <Work t={t} />
         <History t={t} br={br} />
         <Research t={t} />
